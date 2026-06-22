@@ -1,0 +1,345 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:/Users/26566/Desktop/kejian/stata_tmp/china_variable_inventory.l
+> og
+  log type:  text
+ opened on:  18 Jun 2026, 17:25:44
+
+. use "C:/Users/26566/Desktop/kejian/stata_tmp/china_work/dta/workfile_china.dt
+> a", clear
+
+. di "=== workfile_china.dta ==="
+=== workfile_china.dta ===
+
+. describe
+
+Contains data from C:/Users/26566/Desktop/kejian/stata_tmp/china_work/dta/workf
+> ile_china.dta
+  obs:         1,444                          
+ vars:           208                          8 Jan 2013 13:49
+-------------------------------------------------------------------------------
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+czone           float   %9.0g                 
+statefip        byte    %10.0g                
+city            str18   %18s                  
+yr              int     %9.0g                 
+t2              byte    %9.0g                 
+timepwt48       float   %9.0g                 
+reg_midatl      byte    %9.0g                 
+reg_encen       byte    %9.0g                 
+reg_wncen       byte    %9.0g                 
+reg_satl        byte    %9.0g                 
+reg_escen       byte    %9.0g                 
+reg_wscen       byte    %9.0g                 
+reg_mount       byte    %9.0g                 
+reg_pacif       byte    %9.0g                 
+l_popcount      double  %9.0g                 
+l_no_workers_~p float   %9.0g                 
+l_shind_manuf~p float   %9.0g                 
+l_sh_popedu_c   float   %9.0g                 
+l_sh_popfborn   float   %9.0g                 
+l_sh_empl_f     float   %9.0g                 
+l_sh_routine33  float   %9.0g                 
+l_task_outsou~e float   %9.0g                 
+l_sh_empl       float   %9.0g                 
+l_sh_empl_mfg   float   %9.0g                 
+l_sh_empl_mf~_c float   %9.0g                 
+l_sh_empl_mf~nc float   %9.0g                 
+l_sh_empl_mf~34 float   %9.0g                 
+l_sh_empl_mfg~9 float   %9.0g                 
+l_sh_empl_mf~64 float   %9.0g                 
+l_sh_empl_mfg_m float   %9.0g                 
+l_sh_empl_mfg_f float   %9.0g                 
+l_sh_empl_nmfg  float   %9.0g                 
+l_sh_empl_nm~_c float   %9.0g                 
+l_sh_empl_nm~nc float   %9.0g                 
+l_sh_empl_nm~34 float   %9.0g                 
+l_sh_empl_nmf~9 float   %9.0g                 
+l_sh_empl_nm~64 float   %9.0g                 
+l_sh_empl_nmf~m float   %9.0g                 
+l_sh_empl_nmf~f float   %9.0g                 
+l_sh_unempl     float   %9.0g                 
+l_sh_unempl_~_c float   %9.0g                 
+l_sh_unempl_~nc float   %9.0g                 
+l_sh_unemp~1634 float   %9.0g                 
+l_sh_unemp~3549 float   %9.0g                 
+l_sh_unemp~5064 float   %9.0g                 
+l_sh_unempl_m   float   %9.0g                 
+l_sh_unempl_f   float   %9.0g                 
+l_sh_nilf       float   %9.0g                 
+l_sh_nilf_edu_c float   %9.0g                 
+l_sh_nilf_ed~nc float   %9.0g                 
+l_sh_nilf_~1634 float   %9.0g                 
+l_sh_nilf_~3549 float   %9.0g                 
+l_sh_nilf_~5064 float   %9.0g                 
+l_sh_nilf_m     float   %9.0g                 
+l_sh_nilf_f     float   %9.0g                 
+l_sh_ssadiswkrs float   %9.0g                 
+l_avg_lnwk~_mfg float   %9.0g                 
+l_avg_lnwk~nmfg float   %9.0g                 
+l_trans_totin~c float   %9.0g                 
+l_trans_totme~c float   %9.0g                 
+l_trans_fedin~c float   %9.0g                 
+l_trans_othin~c float   %9.0g                 
+l_trans_unemp~c float   %9.0g                 
+l_trans_taa_pc  float   %9.0g                 
+l_trans_taaim~c float   %9.0g                 
+l_trans_toted~c float   %9.0g                 
+l_trans_state~c float   %9.0g                 
+l_trans_mixed~c float   %9.0g                 
+l_trans_ssare~c float   %9.0g                 
+l_trans_ssadi~c float   %9.0g                 
+l_avg_hhincsu~w float   %9.0g                 
+l_avg_hhincwa~w float   %9.0g                 
+l_tradeusch_pw  double  %9.0g                 
+l_tradeotch_pw  double  %9.0g                 
+d_tradeusch_pw  double  %9.0g                 
+d_tradeotch_p~g double  %9.0g                 
+lnchg_popwork~e float   %9.0g                 
+lnchg_popwor~_c float   %9.0g                 
+lnchg_popwor~nc float   %9.0g                 
+lnchg_popw~1634 float   %9.0g                 
+lnchg_popw~3549 float   %9.0g                 
+lnchg_popw~5064 float   %9.0g                 
+d_popcount      float   %9.0g                 
+d_sh_empl       float   %9.0g                 
+d_sh_empl_edu_c float   %9.0g                 
+d_sh_empl_ed~nc float   %9.0g                 
+d_sh_empl_ag~34 float   %9.0g                 
+d_sh_empl_age~9 float   %9.0g                 
+d_sh_empl_ag~64 float   %9.0g                 
+d_sh_empl_m     float   %9.0g                 
+d_sh_empl_f     float   %9.0g                 
+d_sh_empl_mfg   float   %9.0g                 
+d_sh_empl_mf~_c float   %9.0g                 
+d_sh_empl_mf~nc float   %9.0g                 
+d_sh_empl_mf~34 float   %9.0g                 
+d_sh_empl_mfg~9 float   %9.0g                 
+d_sh_empl_mf~64 float   %9.0g                 
+d_sh_empl_mfg_m float   %9.0g                 
+d_sh_empl_mfg_f float   %9.0g                 
+d_sh_empl_nmfg  float   %9.0g                 
+d_sh_empl_nm~_c float   %9.0g                 
+d_sh_empl_nm~nc float   %9.0g                 
+d_sh_empl_nm~34 float   %9.0g                 
+d_sh_empl_nmf~9 float   %9.0g                 
+d_sh_empl_nm~64 float   %9.0g                 
+d_sh_empl_nmf~m float   %9.0g                 
+d_sh_empl_nmf~f float   %9.0g                 
+d_sh_unempl     float   %9.0g                 
+d_sh_unempl_~_c float   %9.0g                 
+d_sh_unempl_~nc float   %9.0g                 
+d_sh_unemp~1634 float   %9.0g                 
+d_sh_unemp~3549 float   %9.0g                 
+d_sh_unemp~5064 float   %9.0g                 
+d_sh_unempl_m   float   %9.0g                 
+d_sh_unempl_f   float   %9.0g                 
+d_sh_nilf       float   %9.0g                 
+d_sh_nilf_edu_c float   %9.0g                 
+d_sh_nilf_ed~nc float   %9.0g                 
+d_sh_nilf_~1634 float   %9.0g                 
+d_sh_nilf_~3549 float   %9.0g                 
+d_sh_nilf_~5064 float   %9.0g                 
+d_sh_nilf_m     float   %9.0g                 
+d_sh_nilf_f     float   %9.0g                 
+d_sh_ssadiswkrs float   %9.0g                 
+d_avg_lnwkwage  float   %9.0g                 
+d_avg_lnwkw~e_c float   %9.0g                 
+d_avg_lnwk~e_nc float   %9.0g                 
+d_avg_lnwkw~e_m float   %9.0g                 
+d_avg_lnwkw~e_f float   %9.0g                 
+d_avg_lnwk~_c_m float   %9.0g                 
+d_avg_lnwk~_c_f float   %9.0g                 
+d_avg_lnwk~nc_m float   %9.0g                 
+d_avg_lnwk~nc_f float   %9.0g                 
+d_avg_lnwk~_mfg float   %9.0g                 
+d_avg_ln~_mfg_c float   %9.0g                 
+d_avg_l~_mfg_nc float   %9.0g                 
+d_avg_lnwk~nmfg float   %9.0g                 
+d_avg_ln~nmfg_c float   %9.0g                 
+d_avg_l~nmfg_nc float   %9.0g                 
+lnchg_no_empl   float   %9.0g                 
+lnchg_no_e~_mfg float   %9.0g                 
+lnchg_no_e~nmfg float   %9.0g                 
+lnch~_mfg_edu_c float   %9.0g                 
+lnc~_mfg_edu_nc float   %9.0g                 
+lnchg_no~_mfg_m float   %9.0g                 
+lnch~nmfg_edu_c float   %9.0g                 
+lnc~nmfg_edu_nc float   %9.0g                 
+lnchg_no~nmfg_m float   %9.0g                 
+lnchg_no_unempl float   %9.0g                 
+lnchg_no_nilf   float   %9.0g                 
+lnchg_no_ssar~s float   %9.0g                 
+lnchg_no_ssad~s float   %9.0g                 
+lnchg_tran~v_pc float   %9.0g                 
+lnchg_tr~med_pc float   %9.0g                 
+lnchg_trans_f~c float   %9.0g                 
+lnchg_trans_o~c float   %9.0g                 
+lnchg_trans_u~c float   %9.0g                 
+lnchg_tran~a_pc float   %9.0g                 
+lnchg_tr~imp_pc float   %9.0g                 
+lnchg_tran~u_pc float   %9.0g                 
+lnchg_tran~e_pc float   %9.0g                 
+lnchg_trans_m~c float   %9.0g                 
+lnchg_tran~t_pc float   %9.0g                 
+lnchg_tran~s_pc float   %9.0g                 
+d_trans_totin~c float   %9.0g                 
+d_trans_totme~c float   %9.0g                 
+d_trans_fedin~c float   %9.0g                 
+d_trans_othin~c float   %9.0g                 
+d_trans_unemp~c float   %9.0g                 
+d_trans_taa_pc  float   %9.0g                 
+d_trans_taaim~c float   %9.0g                 
+d_trans_toted~c float   %9.0g                 
+d_trans_state~c float   %9.0g                 
+d_trans_mixed~c float   %9.0g                 
+d_trans_ssare~c float   %9.0g                 
+d_trans_ssadi~c float   %9.0g                 
+relchg_avg_hh.. float   %9.0g                 
+relchg_avg_hh.. float   %9.0g                 
+relchg_~v_pc_pw float   %9.0g                 
+relchg_~s_pc_pw float   %9.0g                 
+relchg_~t_pc_pw float   %9.0g                 
+relchg_med_hh.. float   %9.0g                 
+relchg_med_hh.. float   %9.0g                 
+d_avg_hhincsu~w float   %9.0g                 
+d_avg_hhincwa~w float   %9.0g                 
+d_avg_hhincbu~w float   %9.0g                 
+d_avg_hhinctr~w float   %9.0g                 
+d_avg_hhincre~w float   %9.0g                 
+d_med_hhincsu~w float   %9.0g                 
+d_med_hhincwa~w float   %9.0g                 
+d_tradex_usch~w double  %9.0g                 
+d_tradex_otch~g double  %9.0g                 
+d_tradeusch_n~w float   %9.0g                 
+d_inputotch_p~g double  %9.0g                 
+d_netimpusch_pw float   %9.0g                 
+d_expotch_pw_~g double  %9.0g                 
+d_traderes_pw~g double  %9.0g                 
+d_nettradefac~o float   %9.0g                 
+d_tradefactor~o double  %9.0g                 
+d_expfactor_o~o double  %9.0g                 
+d_tradeuschlw~w float   %9.0g                 
+d_tradeotchlw~g float   %9.0g                 
+d_tradeuschce~w float   %9.0g                 
+d_tradeotchce~g float   %9.0g                 
+d_tradeusce_pw  double  %9.0g                 
+d_tradeotce_p~g double  %9.0g                 
+d_tradeushi_pw  double  %9.0g                 
+d_tradeothi_p~g double  %9.0g                 
+-------------------------------------------------------------------------------
+Sorted by: 
+
+. summ d_tradeusch_pw d_tradeotch_pw_lag l_shind_manuf_cbp timepwt48 yr statefi
+> p czone
+
+    Variable |        Obs        Mean    Std. Dev.       Min        Max
+-------------+---------------------------------------------------------
+d_t~eusch_pw |      1,444    1.905606    2.583024  -.6289579    43.0846
+d_tradeotc.. |      1,444     1.75464    2.084503  -.7233336   28.65516
+l_shind_ma~p |      1,444    20.57526    12.08567   .1082729   61.81967
+   timepwt48 |      1,444     .001385    .0038045   4.32e-06   .0588728
+          yr |      1,444        1995    5.001732       1990       2000
+-------------+---------------------------------------------------------
+    statefip |      1,444    30.85873    14.98161          1         56
+       czone |      1,444    22132.33     11097.8        100      39400
+
+. use "C:/Users/26566/Desktop/kejian/stata_tmp/china_work/dta/workfile_china_pr
+> eperiod.dta", clear
+
+. di "=== workfile_china_preperiod.dta ==="
+=== workfile_china_preperiod.dta ===
+
+. describe
+
+Contains data from C:/Users/26566/Desktop/kejian/stata_tmp/china_work/dta/workf
+> ile_china_preperiod.dta
+  obs:         2,888                          
+ vars:            13                          7 Jan 2013 22:33
+-------------------------------------------------------------------------------
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+czone           long    %9.0g                 
+statefip        byte    %10.0g                
+yr              int     %9.0g                 
+t1970           byte    %9.0g                 
+t1980           byte    %9.0g                 
+t1990           byte    %9.0g                 
+t2000           byte    %9.0g                 
+timepwt48       float   %9.0g                 
+d_sh_empl_mfg   float   %9.0g                 
+d_tradeusch_pw  double  %9.0g                 
+d_tradeotch_p~g double  %9.0g                 
+d_tradeusch_p~e float   %9.0g                 
+d_tradeotch_p~e float   %9.0g                 
+-------------------------------------------------------------------------------
+Sorted by: yr
+
+. summ d_tradeusch_pw d_tradeotch_pw_lag d_tradeusch_pw_future d_tradeotch_pw_l
+> ag_future d_sh_empl_mfg timepwt48 yr statefip czone
+
+    Variable |        Obs        Mean    Std. Dev.       Min        Max
+-------------+---------------------------------------------------------
+d_tradeusc~w |      1,444    1.905606    2.583024  -.6289579    43.0846
+d_tradeotc~g |      1,444     1.75464    2.084503  -.7233336   28.65516
+d_tradeusc~e |      2,888    1.905606    2.175033  -.0324413   34.24494
+d_tradeotc~e |      2,888     1.75464    1.669406   -.141595   17.82964
+d_sh_empl_~g |      2,888   -.8005015    2.703485  -19.16707   13.41959
+-------------+---------------------------------------------------------
+   timepwt48 |      2,888     .001385    .0038374   4.32e-06   .0588728
+          yr |      2,888        1985    11.18228       1970       2000
+    statefip |      2,888    30.85873    14.97901          1         56
+       czone |      2,888    22132.33    11095.87        100      39400
+
+. use "C:/Users/26566/Desktop/kejian/stata_tmp/china_work/dta/sic87dd_trade_dat
+> a.dta", clear
+(SIC trade data for ADH post collapse of problem SIC industries)
+
+. di "=== sic87dd_trade_data.dta ==="
+=== sic87dd_trade_data.dta ===
+
+. describe
+
+Contains data from C:/Users/26566/Desktop/kejian/stata_tmp/china_work/dta/sic87
+> dd_trade_data.dta
+  obs:        72,399                          SIC trade data for ADH post
+                                                collapse of problem SIC
+                                                industries
+ vars:             5                          8 Jan 2013 14:39
+-------------------------------------------------------------------------------
+              storage   display    value
+variable name   type    format     label      variable label
+-------------------------------------------------------------------------------
+year            int     %8.0g                 year
+importer        str3    %9s                   exporters=Canada, Central
+                                                America/Mexico, China,
+                                                Low-Income Countries (w/o China
+exporter        str3    %9s                   exporters=China, Canada,
+                                                Mex+CAFTA, Low income, Rest of
+                                                world
+imports         double  %9.0g                 real import value (year 2007) in
+                                                kUS$
+sic87dd         float   %9.0g                 sic87dd industry
+-------------------------------------------------------------------------------
+Sorted by: 
+
+. summ
+
+    Variable |        Obs        Mean    Std. Dev.       Min        Max
+-------------+---------------------------------------------------------
+        year |     72,399    1999.041    4.897046       1991       2007
+    importer |          0
+    exporter |          0
+     imports |     72,399    380714.6     1731494   .0001045   7.22e+07
+     sic87dd |     72,399    3064.063    601.5886       2011       3999
+
+. log close
+      name:  <unnamed>
+       log:  C:/Users/26566/Desktop/kejian/stata_tmp/china_variable_inventory.l
+> og
+  log type:  text
+ closed on:  18 Jun 2026, 17:25:44
+-------------------------------------------------------------------------------

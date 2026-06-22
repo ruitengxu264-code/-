@@ -1,0 +1,195 @@
+
+  ___  ____  ____  ____  ____ (R)
+ /__    /   ____/   /   ____/
+___/   /   /___/   /   /___/   16.0   Copyright 1985-2019 StataCorp LLC
+  Statistics/Data Analysis            StataCorp
+                                      4905 Lakeway Drive
+     Special Edition                  College Station, Texas 77845 USA
+                                      800-STATA-PC        http://www.stata.com
+                                      979-696-4600        stata@stata.com
+                                      979-696-4601 (fax)
+
+50-user Stata network perpetual license:
+       Serial number:  401606225578
+         Licensed to:  RUC
+                       Renmin University of China
+
+Notes:
+      1.  Stata is running in batch mode.
+      2.  Unicode is supported; see help unicode_advice.
+      3.  Maximum number of variables is set to 5000; see help set_maxvar.
+
+. do do\01_shift_share_audit.do 
+
+. version 16.0
+
+. clear all
+
+. set more off
+
+. 
+. capture mkdir "output"
+
+. capture mkdir "output/checks"
+
+. capture mkdir "output/tables"
+
+. capture log close
+
+. log using "output/checks/shift_share_audit.log", replace text
+(note: file C:\Users\26566\Desktop\kejian\stata_extension_work\output/checks/sh
+> ift_share_audit.log not found)
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\26566\Desktop\kejian\stata_extension_work\output/checks/s
+> hift_share_audit.log
+  log type:  text
+ opened on:  20 Jun 2026, 18:42:50
+
+. 
+. display "PUBLIC_PACKAGE_LIMITATION: no CZ-by-industry baseline employment sha
+> res"
+PUBLIC_PACKAGE_LIMITATION: no CZ-by-industry baseline employment shares
+
+. display "OUTPUT_TYPE: industry shock concentration, not Rotemberg weights"
+OUTPUT_TYPE: industry shock concentration, not Rotemberg weights
+
+. 
+. use "dta/sic87dd_trade_data.dta", clear
+(SIC trade data for ADH post collapse of problem SIC industries)
+
+. keep if exporter == "chn" | exporter == "CHN" | exporter == "China"
+(59,271 observations deleted)
+
+. keep if inlist(year, 1991, 2007)
+(11,591 observations deleted)
+
+. collapse (sum) imports, by(sic87dd year)
+
+. reshape wide imports, i(sic87dd) j(year)
+(note: j = 1991 2007)
+
+Data                               long   ->   wide
+-----------------------------------------------------------------------------
+Number of obs.                      782   ->     395
+Number of variables                   3   ->       3
+j variable (2 values)              year   ->   (dropped)
+xij variables:
+                                imports   ->   imports1991 imports2007
+-----------------------------------------------------------------------------
+
+. foreach year in 1991 2007 {
+  2.     replace imports`year' = 0 if missing(imports`year')
+  3. }
+(8 real changes made)
+(0 real changes made)
+
+. 
+. generate double growth_9107 = imports2007 - imports1991
+
+. generate double positive_growth = max(growth_9107, 0)
+
+. egen double total_positive_growth = total(positive_growth)
+
+. generate double shock_share = positive_growth / total_positive_growth
+
+. gsort -shock_share
+
+. generate long rank = _n
+
+. generate double cumulative_share = sum(shock_share)
+
+. generate double share_sq = shock_share^2
+
+. egen double hhi = total(share_sq)
+
+. generate double effective_industries = 1 / hhi
+
+. 
+. quietly summarize shock_share if rank == 1, meanonly
+
+. local top1 = r(mean)
+
+. quietly summarize shock_share if rank <= 5, meanonly
+
+. local top5 = r(sum)
+
+. quietly summarize shock_share if rank <= 10, meanonly
+
+. local top10 = r(sum)
+
+. quietly summarize shock_share if rank <= 25, meanonly
+
+. local top25 = r(sum)
+
+. quietly summarize hhi, meanonly
+
+. local hhi_value = r(mean)
+
+. quietly summarize effective_industries, meanonly
+
+. local effective = r(mean)
+
+. quietly count if positive_growth > 0
+
+. local positive_n = r(N)
+
+. 
+. export delimited sic87dd growth_9107 positive_growth shock_share ///
+>     cumulative_share rank using ///
+>     "output/tables/extension_industry_shock_concentration_all.csv", replace
+(note: file output/tables/extension_industry_shock_concentration_all.csv not fo
+> und)
+file output/tables/extension_industry_shock_concentration_all.csv saved
+
+. 
+. clear
+
+. set obs 1
+number of observations (_N) was 0, now 1
+
+. generate str32 metric_scope = "positive China import growth"
+
+. generate double top1_share = `top1'
+
+. generate double top5_share = `top5'
+
+. generate double top10_share = `top10'
+
+. generate double top25_share = `top25'
+
+. generate double hhi = `hhi_value'
+
+. generate double effective_industries = `effective'
+
+. generate long industries_positive_growth = `positive_n'
+
+. generate str24 interpretation = "not Rotemberg weights"
+
+. export delimited using ///
+>     "output/tables/extension_industry_shock_concentration_summary.csv", repla
+> ce
+(note: file output/tables/extension_industry_shock_concentration_summary.csv no
+> t found)
+file output/tables/extension_industry_shock_concentration_summary.csv saved
+
+. 
+. display "TOP10_SHARE=" `top10'
+TOP10_SHARE=.39156579
+
+. display "HHI=" `hhi_value'
+HHI=.02177736
+
+. display "EFFECTIVE_INDUSTRIES=" `effective'
+EFFECTIVE_INDUSTRIES=45.919257
+
+. log close
+      name:  <unnamed>
+       log:  C:\Users\26566\Desktop\kejian\stata_extension_work\output/checks/s
+> hift_share_audit.log
+  log type:  text
+ closed on:  20 Jun 2026, 18:42:51
+-------------------------------------------------------------------------------
+
+. 
+end of do-file

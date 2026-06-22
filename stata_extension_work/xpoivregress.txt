@@ -1,0 +1,410 @@
+  xpoivregress — Cross-fit partialing-out lasso instrumental-variables regression
+
+      Description                  Quick start         Menu                        Syntax        Options
+      Remarks and examples         Stored results      Methods and formulas        Also see
+
+
+Description
+     xpoivregress fits a lasso instrumental-variables linear regression model and reports coefficients
+ along with standard errors, test statistics, and confidence intervals for specified covariates of interest.
+ The covariates of interest may be endogenous or exogenous. The cross-fit partialing-out method is used
+ to estimate effects for these variables and to select from potential control variables and instruments to be
+ included in the model.
+
+
+Quick start
+ Estimate a coefficient for endogenous d1 in a linear regression of y on d1, and include x1 to x100 as
+    potential control variables and z1 to z100 as potential instruments to be selected by lassos
+       xpoivregress y (d1 = z1-z100), controls(x1-x100)
+ Same as above, and estimate the coefficient for the exogenous d2
+      xpoivregress y d2 (d1 = z1-z100), controls(x1-x100)
+ Same as above, but use 20 folds instead of 10 for cross-fitting
+      xpoivregress y d2 (d1 = z1-z100), controls(x1-x100) xfolds(20)
+ Same as above, but repeat the cross-fitting procedure 15 times, and average the results
+      xpoivregress y d2 (d1 = z1-z100), controls(x1-x100) xfolds(20) ///
+          resample(15)
+ Use cross-validation (CV) instead of a plugin iterative formula to select the optimal 𝜆∗ in each lasso
+       xpoivregress y d2 (d1 = z1-z100), controls(x1-x100) selection(cv)
+ Same as above, and set a random-number seed for reproducibility
+      xpoivregress y d2 (d1 = z1-z100), controls(x1-x100) selection(cv) ///
+          rseed(28)
+ Specify CV for the lasso for y only, with the stopping rule criterion turned off
+       xpoivregress y d2 (d1 = z1-z100), controls(x1-x100)                        ///
+          lasso(y, selection(cv), stop(0))
+ Same as above, but apply the option to the lassos for y, d2, and d1
+      xpoivregress y d2 (d1 = z1-z100), controls(x1-x100)                           ///
+          lasso(*, selection(cv), stop(0))
+
+
+Menu
+ Statistics > Lasso > Lasso inferential models > Continuous outcomes > Cross-fit partialing-out IV model
+
+
+
+
+                                                       1
+                   xpoivregress — Cross-fit partialing-out lasso instrumental-variables regression 2
+
+
+Syntax
+     xpoivregress depvar [ exovars ] (endovars = instrumvars) [ if ] [ in ],
+         controls([(alwaysvars)] othervars) [ options ]
+
+ Coefficients and standard errors are estimated for the exogenous variables, exovars, and the endogenous
+ variables, endovars. The set of instrumental variables, instrumvars, may be high dimensional.
+
+ options                                 Description
+Model
+∗
+  controls([(alwaysvars)] othervars)     alwaysvars and othervars are control variables for depvar,
+                                            exovars, and endovars; instrumvars are an additional set
+                                            of control variables that apply only to the endovars;
+                                            alwaysvars are always included; lassos choose
+                                            whether to include or exclude othervars
+ selection(plugin)                       use a plugin iterative formula to select an optimal value of
+                                            the lasso penalty parameter 𝜆∗ for each lasso; the default
+ selection(cv)                           use CV to select an optimal value of the lasso
+                                            penalty parameter 𝜆∗ for each lasso
+ selection(adaptive)                     use adaptive lasso to select an optimal value of the lasso
+                                            penalty parameter 𝜆∗ for each lasso
+ selection(bic)                          use BIC to select an optimal value of the lasso
+                                            penalty parameter 𝜆∗ for each lasso
+ sqrtlasso                               use square-root lassos
+ xfolds(#)                               use # folds for cross-fitting
+ resample[(#)]                           repeat sample splitting # times and average results
+ technique(dml1 | dml2)                  use either double machine learning 1 (dml1) or double
+                                            machine learning 2 (dml2) estimation technique;
+                                            dml2 is the default
+ missingok                               after fitting lassos, ignore missing values in any instrumvars
+                                            or othervars not selected, and include these observations
+                                            in the final model
+SE/Robust
+ vce(vcetype)                            vcetype may be robust (the default) or cluster clustvar
+Reporting
+ level(#)                                set confidence level; default is level(95)
+ display options                         control columns and column formats, row spacing, line width,
+                                            display of omitted variables and base and empty cells, and
+                                            factor-variable labeling
+Optimization
+ [ no ]log                               display or suppress an iteration log
+ verbose                                 display a verbose iteration log
+ rseed(#)                                set random-number seed
+Advanced
+ lasso(varlist , lasso options)          specify options for the lassos for variables in varlist; may be
+                                           repeated
+ sqrtlasso(varlist , lasso options)      specify options for square-root lassos for variables in varlist;
+                                           may be repeated
+                        xpoivregress — Cross-fit partialing-out lasso instrumental-variables regression 3
+
+
+    reestimate                                    refit the model after using lassoselect to select a different
+                                                     𝜆∗
+    noheader                                      do not display the header on the coefficient table
+    coeflegend                                    display legend instead of statistics
+    ∗ controls() is required.
+
+    exovars, endovars, instrumvars, alwaysvars, and othervars may contain factor variables. Base levels of factor variables
+       cannot be set for instrumvars, alwaysvars, and othervars. See [U] 11.4.3 Factor variables.
+    collect is allowed; see [U] 11.1.10 Prefix commands.
+    reestimate, noheader, and coeflegend do not appear in the dialog box.
+    See [U] 20 Estimation and postestimation commands for more capabilities of estimation commands.
+
+
+
+
+Options
+           
+           Model
+
+    controls([(alwaysvars)] othervars) specifies the set of control variables, which control for omitted
+      variables. Control variables are also known as confounding variables. alwaysvars are variables that
+      are always to be included in lassos. alwaysvars are optional. othervars are variables that lassos will
+      choose to include or exclude. The instrumental variables, instrumvars, are an additional set of control
+      variables, but they apply only to the endovars. controls() is required.
+       xpoivregress fits lassos for depvar and each one of the exovars and endovars. The control variables
+       for the lassos for depvar and exovars are alwaysvars (always included) and othervars (lasso will
+       include or exclude). The control variables for lassos for endovars are exovars (always included),
+       alwaysvars (always included), instrumvars (lasso will include or exclude), and othervars (lasso will
+       include or exclude).
+    selection(plugin | cv | adaptive | bic) specifies the selection method for choosing an optimal value
+      of the lasso penalty parameter 𝜆∗ for each lasso or square-root lasso estimation. Separate lassos
+      are estimated for depvar and each variable in varsofinterest. Specifying selection() changes the
+      selection method for all of these lassos. You can specify different selection methods for different
+      lassos using the option lasso() or sqrtlasso(). When lasso() or sqrtlasso() is used to specify
+      a different selection method for the lassos of some variables, they override the global setting made
+      using selection() for the specified variables.
+       selection(plugin) is the default. It selects 𝜆∗ based on a “plugin” iterative formula dependent on
+         the data. See [LASSO] lasso options.
+       selection(cv) selects the 𝜆∗ that gives the minimum of the CV function. See [LASSO] lasso options.
+       selection(adaptive) selects 𝜆∗ using the adaptive lasso selection method. It cannot be specified
+         when sqrtlasso is specified. See [LASSO] lasso options.
+       selection(bic) selects the 𝜆∗ that gives the minimum of the BIC function. See [LASSO] lasso
+         options.
+    sqrtlasso specifies that square-root lassos be done rather than regular lassos. The option lasso()
+      can be used with sqrtlasso to specify that regular lasso be done for some variables, overriding the
+      global sqrtlasso setting for these variables. See [LASSO] lasso options.
+    xfolds(#) specifies the number of folds for cross-fitting. The default is xfolds(10).
+                       xpoivregress — Cross-fit partialing-out lasso instrumental-variables regression 4
+
+
+    resample[(#)] specifies that sample splitting be repeated and results averaged. This reduces the effects
+      of the randomness of sample splitting on the estimated coefficients. Not specifying resample or
+      resample(#) is equivalent to specifying resample(1). In other words, by default no resampling
+      is done. Specifying resample alone is equivalent to specifying resample(10). That is, sample
+      splitting is repeated 10 times. For each sample split, lassos are computed. So when this option is
+      not specified, lassos are repeated xfolds(#) times. But when resample(#) is specified, lassos are
+      repeated xfolds(#) × resample(#) times. Thus, while we recommend using resample to get final
+      results, note that it can be an extremely time-consuming procedure.
+    technique(dml1 | dml2) specifies which cross-fitting technique is used, either double machine learning
+      1 (dml1) or double machine learning 2 (dml2). For both techniques, the initial estimation steps are the
+      same. The sample is split into 𝐾 = xfolds(#) folds. Then, coefficients on the controls are estimated
+      using only the observations not in the 𝑘th fold, for 𝑘 = 1, 2, . . . , 𝐾. Moment conditions for the
+      coefficients on the varsofinterest are formed using the observations in fold 𝑘. The default technique,
+      dml2, solves the moment conditions jointly across all the observations. The optional technique, dml1,
+      solves the moment conditions in each fold 𝑘 to produce 𝐾 different estimates, which are then averaged
+      to form a single vector of estimates. See Methods and formulas.
+    missingok specifies that, after fitting lassos, the estimation sample be redefined based on only the non-
+      missing observations of variables in the final model. In all cases, any observation with missing values
+      for depvar, exovars, endovars, instrumvars, alwaysvars, and othervars is omitted from the estimation
+      sample for the lassos. By default, the same sample is used for calculation of the coefficients of the
+      exovars and endovars and their standard errors.
+       When missingok is specified, the initial estimation sample is the same as the default, but the sam-
+       ple used for the calculation of the coefficients of the exovars and endovars can be larger. Now ob-
+       servations with missing values for any instrumvars and othervars not selected will be added to the
+       estimation sample (provided there are no missing values for any of the variables in the final model).
+       missingok may produce more efficient estimates when data are missing completely at random. It
+       does, however, have the consequence that estimation samples can change when selected variables
+       differ in models fit using different selection methods. That is, when instrumvars and othervars contain
+       missing values, the estimation sample for a model fit using the default selection(plugin) will
+       likely differ from the estimation sample for a model fit using, for example, selection(cv).
+          
+          SE/Robust
+
+    vce(vcetype) specifies the type of standard error reported, which includes types that are robust to some
+      kinds of misspecification (robust) and that allow for intragroup correlation (cluster clustvar); see
+      [R] vce option.
+       When vce(cluster clustvar) is specified, all lassos also account for clustering. For each lasso, this
+       affects how the log-likelihood function is computed and how the sample is split in cross-validation;
+       see Methods and formulas in [LASSO] lasso. Specifying vce(cluster clustvar) may lead to different
+       selected controls and therefore to different point estimates for your variable of interest when compared
+       to the estimation that ignores clustering.
+          
+          Reporting
+
+    level(#); see [R] Estimation options.
+    display options: noci, nopvalues, noomitted, vsquish, noemptycells, baselevels,
+       allbaselevels, nofvlabel, fvwrap(#), fvwrapon(style), cformat(% fmt ), pformat(% fmt ),
+       sformat(% fmt ), and nolstretch; see [R] Estimation options.
+                      xpoivregress — Cross-fit partialing-out lasso instrumental-variables regression 5
+
+          
+          Optimization
+
+    [ no ]log displays or suppresses a log showing the progress of the estimation. By default, one-line mes-
+       sages indicating when each lasso estimation begins are shown. Specify verbose to see a more detailed
+       log.
+    verbose displays a verbose log showing the iterations of each lasso estimation. This option is useful
+      when doing selection(cv) or selection(adaptive). It allows you to monitor the progress of
+      the lasso estimations for these selection methods, which can be time consuming when there are many
+      othervars specified in controls() or many instrumvars.
+    rseed(#) sets the random-number seed. This option can be used to reproduce results. rseed(#) is
+      equivalent to typing set seed # prior to running xpoivregress. Random numbers are used to
+      produce split samples for cross-fitting. So for all selection() options, if you want to reproduce
+      your results, you must either use this option or use set seed. See [R] set seed.
+          
+          Advanced
+
+    lasso(varlist , lasso options) lets you set different options for different lassos, or advanced op-
+      tions for all lassos. You specify a varlist followed by the options you want to apply to the las-
+      sos for these variables, where varlist consists of one or more variables from depvar, exovars, or
+      endovars. all or * may be used to specify depvar and all exovars and endovars. This op-
+      tion is repeatable as long as different variables are given in each specification. lasso options are
+      selection(. . .), grid(. . .), stop(#), tolerance(#), dtolerance(#), and cvtolerance(#).
+      When lasso(varlist , selection(. . .)) is specified, it overrides any global selection() option
+      for the variables in varlist. It also overrides the global sqrtlasso option for these variables. See
+      [LASSO] lasso options.
+    sqrtlasso(varlist , lasso options) works like the option lasso(), except square-root lassos for the
+      variables in varlist are done rather than regular lassos. varlist consists of one or more variables
+      from depvar, exovars, or endovars. This option is repeatable as long as different variables are given
+      in each specification. lasso options are selection(. . .), grid(. . .), stop(#), tolerance(#),
+      dtolerance(#), and cvtolerance(#). When sqrtlasso(varlist , selection(. . .)) is specified,
+      it overrides any global selection() option for the variables in varlist. See [LASSO] lasso options.
+
+    The following options are available with xpoivregress but are not shown in the dialog box:
+    reestimate is an advanced option that refits the xpoivregress model based on changes made to the
+      underlying lassos using lassoselect. After running xpoivregress, you can select a different 𝜆∗ for
+      one or more of the lassos estimated by xpoivregress. After selecting 𝜆∗ , you type xpoivregress,
+      reestimate to refit the xpoivregress model based on the newly selected 𝜆’s.
+       reestimate may be combined only with reporting options.
+    noheader prevents the coefficient table header from being displayed.
+    coeflegend; see [R] Estimation options.
+
+
+Remarks and examples
+       xpoivregress performs cross-fit partialing-out lasso instrumental-variables linear regression. This
+    command estimates coefficients, standard errors, and confidence intervals and performs tests for vari-
+    ables of interest, both exogenous and endogenous, while using lassos to select from among potential
+    control variables and instruments.
+                   xpoivregress — Cross-fit partialing-out lasso instrumental-variables regression 6
+
+
+    The instrumental-variables linear regression model is
+
+                                          𝑦 = dα′𝑑 + fα′𝑓 + xβ′ + 𝜖
+
+ where d are the endogenous variables, f are the exogenous variables for which we wish to make infer-
+ ences, and x are the potential control variables from which the lassos select. In addition, lassos select
+ from potential instrumental variables, z. xpoivregress reports estimated coefficients for α𝑑 and α𝑓 .
+ However, cross-fit partialing-out does not provide estimates of the coefficients on the control variables
+ or their standard errors. No estimation results can be reported for β.
+    For an introduction to the cross-fit partialing-out lasso method for inference, as well as the double-
+ selection and partialing-out methods, see [LASSO] Lasso inference intro.
+     Examples that demonstrate how to use xpoivregress and the other lasso inference commands are
+ presented in [LASSO] Inference examples. In particular, we recommend reading 1 Overview for an
+ introduction to the examples and to the vl command, which provides tools for working with the large lists
+ of variables that are often included when using lasso methods. See 2 Fitting and interpreting inferential
+ models for comparisons of the different methods of fitting inferential models that are available in Stata.
+ See 6 Fitting an inferential model with endogenous covariates for examples and discussion specific to
+ models that account for endogenous covariates.
+    If you are interested in digging deeper into the lassos that are used to select controls, see 5 Exploring
+ inferential model lassos in [LASSO] Inference examples.
+
+
+Stored results
+    xpoivregress stores the following in e():
+    Scalars
+         e(N)                    number of observations
+         e(N clust)              number of clusters
+         e(k varsofinterest)     number of variables of interest
+         e(k controls)           number of potential control variables
+         e(k controls sel)       number of selected control variables
+         e(k inst)               number of potential instruments
+         e(k inst sel)           number of selected instruments
+         e(df)                   degrees of freedom for test of variables of interest
+         e(chi2)                 𝜒2
+         e(p)                    𝑝-value for test of variables of interest
+         e(n xfolds)             number of folds for cross-fitting
+         e(n resample)           number of resamples
+         e(rank)                 rank of e(V)
+    Macros
+        e(cmd)                   xpoivregress
+        e(cmdline)               command as typed
+        e(depvar)                name of dependent variable
+        e(lasso depvars)         names of dependent variables for all lassos
+        e(varsofinterest)        variables of interest
+        e(controls)              potential control variables
+        e(controls sel)          selected control variables
+        e(exog)                  exogenous variables
+        e(endog)                 endogenous variables
+        e(inst)                  potential instruments
+        e(inst sel)              selected instruments
+        e(model)                 linear
+        e(title)                 title in estimation output
+                    xpoivregress — Cross-fit partialing-out lasso instrumental-variables regression 7
+
+
+        e(clustvar)              name of cluster variable
+        e(chi2type)              Wald; type of 𝜒2 test
+        e(vce)                   vcetype specified in vce()
+        e(vcetype)               title used to label Std. err.
+        e(rngstate)              random-number state used
+        e(properties)            b V
+        e(predict)               program used to implement predict
+        e(select cmd)            program used to implement lassoselect
+        e(marginsnotok)          predictions disallowed by margins
+        e(asbalanced)            factor variables fvset as asbalanced
+        e(asobserved)            factor variables fvset as asobserved
+    Matrices
+        e(b)                     coefficient vector
+        e(V)                     variance–covariance matrix of the estimators
+    Functions
+        e(sample)                marks estimation sample
+
+ In addition to the above, the following is stored in r():
+    Matrices
+        r(table)                 matrix containing the coefficients with their standard errors, test statistics, 𝑝-values, and
+                                    confidence intervals
+
+ Note that results stored in r() are updated when the command is replayed and will be replaced when any
+ r-class command is run after the estimation command.
+
+
+Methods and formulas
+    xpoivregress implements cross-fit partialing-out lasso instrumental-variables regression. See
+ Methods and formulas in [LASSO] xporegress for details about cross-fitting methods DML1 and DML2 and
+ resampling the partitions. See Methods and formulas in [LASSO] poivregress for details about partialing-
+ out lasso instrumental-variables regression. The model is
+
+                                          𝑦 = dα′𝑑 + fα′𝑓 + xβ′ + 𝜖
+
+ where d contains the 𝐽𝑑 endogenous covariates of interest, f contains the 𝐽𝑓 exogenous covariates of
+ interest, and x contains the 𝑝𝑥 controls. We also have 𝑝𝑧 outside instrumental variables, denoted by z,
+ that are correlated with d but not with 𝜖. The number of controls in x and the number of instruments in z
+ can be large and, in theory, can grow with the sample size; however, the number of nonzero elements in
+ β and nonzero coefficients of z must not be too large, which is to say that the model must be sparse. See
+ Stata commands for inference in [LASSO] Lasso intro for a discussion on what it means for the model to
+ be sparse.
+ Cross-fit partialing-out lasso instrumental-variables regression algorithm
+    1. Randomly partition the sample into 𝐾 subsamples called folds.
+    2. Define 𝐼𝑘 to be the observations in fold 𝑘, and define 𝐼𝐶𝑘 to be the sample observations not in
+       fold 𝑘.
+    3. For each 𝑘 = 1, . . . , 𝐾, fill in the observations of 𝑖 ∈ 𝐼𝑘 for the 𝐽𝑑 + 𝐽𝑓 moment conditions
+       that identify α. These moment conditions use out-of-sample estimates of the high-dimensional
+       components estimated using the observations 𝑖 ∈ 𝐼𝐶𝑘 .
+        xpoivregress — Cross-fit partialing-out lasso instrumental-variables regression 8
+
+
+a. Using the observations 𝑖 ∈ 𝐼𝐶𝑘 , perform a linear lasso of 𝑦 on x to select controls x̃𝑘,𝑦 .
+   This lasso can choose the lasso penalty parameter (𝜆∗ ) using one of the plugin estimators
+   for a linear lasso, adaptive lasso, or CV. The heteroskedastic plugin estimator for the linear
+   lasso is the default.
+b. Using the observations 𝑖 ∈ 𝐼𝐶𝑘 , fit a linear regression of 𝑦 on x̃𝑘,𝑦 , and let δ𝑘̂ be the esti-
+   mated coefficients on x̃𝑘,𝑦 .
+c. For the observations 𝑖 ∈ 𝐼𝑘 , fill in the residual.
+                                                                ′
+                                            𝜌𝑖̃ = 𝑦𝑖 − x̃𝑘,𝑦,𝑖 δ𝑘̂
+
+d. Using the observations 𝑖 ∈ 𝐼𝐶𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑑 , perform a linear lasso of 𝑑𝑗 on f,
+   x, and z to select the controls x̃𝑑,𝑘,𝑗 and the instruments z̃𝑘,𝑗 .
+   Each of these lassos can choose the lasso penalty parameter (𝜆∗𝑗 ) using one of the plugin
+   estimators for a linear lasso, adaptive lasso, or CV. The heteroskedastic plugin estimator for
+   the linear lasso is the default.
+e. Using the observations 𝑖 ∈ 𝐼𝐶𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑑 , fit a linear regression of 𝑑𝑗 on f,
+   x̃𝑑,𝑘,𝑗 and z̃𝑘,𝑗 , and denote their coefficient estimates by π    ̂𝑘,𝑗 , and θ̂𝑘,𝑗 .
+                                                                 ̂𝑘 , 𝛄
+f. For the observations 𝑖 ∈ 𝐼𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑑 , fill in the prediction for 𝑑𝑗,𝑖 ,
+                                                                            ′
+                                   ̂ = f𝑖 π
+                                 𝑑𝑗,𝑖                     ̂′𝑘,𝑗 + z̃𝑘,𝑗,𝑖 θ̂𝑘,𝑗
+                                          ̂′𝑘 + x̃𝑑,𝑘,𝑗,𝑖 𝛄
+
+
+g. Using observations 𝑖 ∈ 𝐼𝐶𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑑 , perform a linear lasso of 𝑑𝑗̂ on x, and
+   let x̌𝑗 be the selected controls.
+   Each of these lassos can choose the lasso penalty parameter (𝜆∗𝑗 ) using one of the plugin
+   estimators for a linear lasso, adaptive lasso, or CV. The heteroskedastic plugin estimator for
+   the linear lasso is the default.
+h. Using observations 𝑖 ∈ 𝐼𝐶𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑑 , fit a linear regression of 𝑑𝑗̂ on x̌𝑗 , and
+   let 𝛄̌ 𝑗 denote the coefficient estimates.
+i. For the observations 𝑖 ∈ 𝐼𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑑 , fill in
+
+                                              ̌ = 𝑑𝑗,𝑖
+                                            𝑑𝑗,𝑖    ̂ − x̌𝑗,𝑖 𝛄̌ ′
+                                                                 𝑗
+
+
+j. For the observations 𝑖 ∈ 𝐼𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑑 , fill in
+
+                                              ̃ = 𝑑𝑗,𝑖 − x̌𝑗,𝑖 𝛄̌ ′
+                                            𝑑𝑗,𝑖                  𝑗
+
+
+k. Using the observations 𝑖 ∈ 𝐼𝐶𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑓 , perform a linear lasso of 𝑓𝑗 on x to
+   select the controls x̃𝑓,𝑘,𝑗 .
+   Each of these lassos can choose the lasso penalty parameter (𝜆∗𝑗 ) using one of the plugin
+   estimators for a linear lasso, adaptive lasso, or CV. The heteroskedastic plugin estimator for
+   the linear lasso is the default.
+l. Using the observations 𝑖 ∈ 𝐼𝐶𝑘 , for each 𝑗 = 1, . . . , 𝐽𝑓 , fit a linear regression of 𝑓𝑗 on
+   x̃𝑓,𝑘,𝑗 , and let 𝛄
+                     ̂𝑓,𝑘,𝑗 denote the coefficient estimates.
+

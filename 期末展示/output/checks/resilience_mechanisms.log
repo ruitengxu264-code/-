@@ -1,0 +1,623 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\26566\Desktop\kejian\stata_extension_work\output/checks/r
+> esilience_mechanisms.log
+  log type:  text
+ opened on:  20 Jun 2026, 18:46:32
+
+. 
+. use "dta/workfile_china.dta", clear
+
+. capture confirm variable t2
+
+. if _rc != 0 generate byte t2 = yr == 2000
+
+. 
+. local base l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f ///
+>     l_sh_routine33 l_task_outsource
+
+. ds reg*
+reg_midatl  reg_wncen   reg_escen   reg_mount
+reg_encen   reg_satl    reg_wscen   reg_pacif
+
+. local regions `r(varlist)'
+
+. local full `base' `regions' t2
+
+. 
+. tempname hhet
+
+. postfile `hhet' str24 moderator double main_coef main_se interaction_coef ///
+>     interaction_se interaction_p first_stage_f_main first_stage_f_interaction
+>  ///
+>     n using "output/tables/extension_formal_heterogeneity.dta", replace
+
+. 
+. local moderators l_shind_manuf_cbp l_sh_popedu_c l_task_outsource
+
+. local labels manufacturing_share college_share task_outsource
+
+. local j = 0
+
+. foreach m of local moderators {
+  2.     local ++j
+  3.     local label : word `j' of `labels'
+  4.     capture drop z_mod d_mod z_iv_mod
+  5.     egen z_mod = std(`m')
+  6.     generate double d_mod = d_tradeusch_pw * z_mod
+  7.     generate double z_iv_mod = d_tradeotch_pw_lag * z_mod
+  8. 
+.     ivregress 2sls d_sh_empl_mfg `full' ///
+>         (d_tradeusch_pw d_mod = d_tradeotch_pw_lag z_iv_mod) ///
+>         [aw=timepwt48], cluster(statefip)
+  9.     local bmain = _b[d_tradeusch_pw]
+ 10.     local semain = _se[d_tradeusch_pw]
+ 11.     local bint = _b[d_mod]
+ 12.     local seint = _se[d_mod]
+ 13.     local pint = 2 * normal(-abs(`bint' / `seint'))
+ 14.     local nval = e(N)
+ 15. 
+.     quietly regress d_tradeusch_pw d_tradeotch_pw_lag z_iv_mod `full' ///
+>         [aw=timepwt48], cluster(statefip)
+ 16.     quietly test d_tradeotch_pw_lag z_iv_mod
+ 17.     local fsmain = r(F)
+ 18. 
+.     quietly regress d_mod d_tradeotch_pw_lag z_iv_mod `full' ///
+>         [aw=timepwt48], cluster(statefip)
+ 19.     quietly test d_tradeotch_pw_lag z_iv_mod
+ 20.     local fsint = r(F)
+ 21. 
+.     post `hhet' ("`label'") (`bmain') (`semain') (`bint') (`seint') ///
+>         (`pint') (`fsmain') (`fsint') (`nval')
+ 22. }
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(17)   =     722.66
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.3435
+                                                  Root MSE        =     1.4138
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_em~_mfg |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |  -.5895783   .1077326    -5.47   0.000    -.8007304   -.3784262
+       d_mod |  -.0182394   .0636916    -0.29   0.775    -.1430727    .1065939
+l_shind_ma~p |   -.037729   .0144282    -2.61   0.009    -.0660076   -.0094503
+l_sh_poped~c |   .0125535   .0119785     1.05   0.295    -.0109239    .0360308
+l_sh_popfb~n |    .030417   .0108575     2.80   0.005     .0091366    .0516974
+ l_sh_empl_f |  -.0051257   .0245977    -0.21   0.835    -.0533363    .0430849
+l_sh_rout~33 |   -.243741   .0626362    -3.89   0.000    -.3665056   -.1209764
+l_task_out~e |   -.069604   .2387756    -0.29   0.771    -.5375955    .3983875
+  reg_midatl |   .3256558   .2882269     1.13   0.259    -.2392587    .8905702
+   reg_encen |   1.267971    .338266     3.75   0.000     .6049814     1.93096
+   reg_wncen |   1.637103   .3830376     4.27   0.000     .8863631    2.387843
+    reg_satl |  -.2674135   .2327295    -1.15   0.251    -.7235549    .1887279
+   reg_escen |   1.101423   .3526959     3.12   0.002     .4101523    1.792695
+   reg_wscen |   .7450975    .235824     3.16   0.002     .2828909    1.207304
+   reg_mount |   .4271825   .2798269     1.53   0.127    -.1212683    .9756332
+   reg_pacif |   .0389604    .191415     0.20   0.839    -.3362061    .4141269
+          t2 |  -.2518163   .4145784    -0.61   0.544    -1.064375    .5607423
+       _cons |   6.157391   1.904826     3.23   0.001        2.424    9.890781
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw d_mod
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag z_iv_mod
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(17)   =     734.82
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.3426
+                                                  Root MSE        =     1.4148
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_em~_mfg |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |    -.59809   .1002375    -5.97   0.000    -.7945518   -.4016281
+       d_mod |   .0023143   .0597819     0.04   0.969    -.1148561    .1194846
+l_shind_ma~p |  -.0400963   .0138085    -2.90   0.004    -.0671604   -.0130322
+l_sh_poped~c |   .0126472   .0190453     0.66   0.507    -.0246809    .0499752
+l_sh_popfb~n |    .030409   .0110533     2.75   0.006      .008745     .052073
+ l_sh_empl_f |  -.0057234   .0257604    -0.22   0.824    -.0562128    .0447661
+l_sh_rout~33 |  -.2442547   .0631152    -3.87   0.000    -.3679581   -.1205512
+l_task_out~e |  -.0623624   .2557455    -0.24   0.807    -.5636144    .4388895
+  reg_midatl |   .3138141   .2874968     1.09   0.275    -.2496693    .8772975
+   reg_encen |   1.260182   .3353386     3.76   0.000     .6029307    1.917434
+   reg_wncen |   1.625007   .3775561     4.30   0.000     .8850108    2.365004
+    reg_satl |  -.2868466   .2413494    -1.19   0.235    -.7598828    .1861896
+   reg_escen |   1.079825   .3461839     3.12   0.002     .4013174    1.758334
+   reg_wscen |   .7328413   .2400939     3.05   0.002     .2622659    1.203417
+   reg_mount |   .4045979   .2845192     1.42   0.155    -.1530494    .9622452
+   reg_pacif |   .0284531   .1980639     0.14   0.886     -.359745    .4166512
+          t2 |  -.2415412   .3908531    -0.62   0.537    -1.007599    .5245168
+       _cons |   6.270887   1.953504     3.21   0.001     2.442089    10.09968
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw d_mod
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag z_iv_mod
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(17)   =     717.75
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.3464
+                                                  Root MSE        =     1.4107
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_em~_mfg |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |  -.5644267   .1045663    -5.40   0.000    -.7693729   -.3594806
+       d_mod |  -.0291486   .0336205    -0.87   0.386    -.0950436    .0367464
+l_shind_ma~p |  -.0403496   .0129613    -3.11   0.002    -.0657532    -.014946
+l_sh_poped~c |   .0138197   .0125542     1.10   0.271     -.010786    .0384254
+l_sh_popfb~n |   .0303033    .011021     2.75   0.006     .0087025     .051904
+ l_sh_empl_f |   -.008549   .0254546    -0.34   0.737    -.0584392    .0413411
+l_sh_rout~33 |  -.2570896   .0657418    -3.91   0.000    -.3859412   -.1282381
+l_task_out~e |   .1220603   .3164465     0.39   0.700    -.4981634     .742284
+  reg_midatl |   .2984604   .2795749     1.07   0.286    -.2494963    .8464171
+   reg_encen |   1.266326   .3313048     3.82   0.000     .6169805    1.915671
+   reg_wncen |   1.611366   .3758242     4.29   0.000     .8747643    2.347968
+    reg_satl |  -.3052967   .2280777    -1.34   0.181    -.7523208    .1417275
+   reg_escen |    1.03587   .3286301     3.15   0.002     .3917673    1.679973
+   reg_wscen |   .7144753   .2289132     3.12   0.002     .2658137    1.163137
+   reg_mount |   .3833736   .2566291     1.49   0.135    -.1196102    .8863574
+   reg_pacif |   .0164286   .1926946     0.09   0.932    -.3612459     .394103
+          t2 |  -.2303184    .386318    -0.60   0.551    -.9874879     .526851
+       _cons |   6.816922   2.141875     3.18   0.001     2.618924    11.01492
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw d_mod
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag z_iv_mod
+
+. postclose `hhet'
+
+. 
+. preserve
+
+. use "output/tables/extension_formal_heterogeneity.dta", clear
+
+. format main_coef main_se interaction_coef interaction_se interaction_p ///
+>     first_stage_f_main first_stage_f_interaction %10.4f
+
+. export delimited using "output/tables/extension_formal_heterogeneity.csv", re
+> place
+(note: file output/tables/extension_formal_heterogeneity.csv not found)
+file output/tables/extension_formal_heterogeneity.csv saved
+
+. restore
+
+. 
+. tempname hchan
+
+. postfile `hchan' str32 channel str32 outcome double coef se ci_low ci_high //
+> /
+>     p_value first_stage_f n using "output/tables/extension_adjustment_channel
+> s.dta", replace
+
+. 
+. local outcomes d_sh_empl_mfg d_sh_empl_nmfg d_sh_unempl d_sh_nilf ///
+>     lnchg_popworkage d_sh_ssadiswkrs d_trans_unemp_pc d_trans_ssadis_pc ///
+>     d_trans_totindiv_pc d_avg_hhincwage_pc_pw
+
+. local channels manufacturing_employment nonmanufacturing_employment unemploym
+> ent ///
+>     labor_force_exit population_adjustment disability_rolls unemployment_insu
+> rance ///
+>     disability_payments total_transfers wage_income
+
+. 
+. local j = 0
+
+. foreach y of local outcomes {
+  2.     local ++j
+  3.     local channel : word `j' of `channels'
+  4.     ivregress 2sls `y' (d_tradeusch_pw = d_tradeotch_pw_lag) `full' ///
+>         [aw=timepwt48], cluster(statefip)
+  5.     local bval = _b[d_tradeusch_pw]
+  6.     local seval = _se[d_tradeusch_pw]
+  7.     local pval = 2 * normal(-abs(`bval' / `seval'))
+  8.     local nval = e(N)
+  9. 
+.     quietly regress d_tradeusch_pw d_tradeotch_pw_lag `full' ///
+>         [aw=timepwt48], cluster(statefip)
+ 10.     quietly test d_tradeotch_pw_lag
+ 11.     local fsval = r(F)
+ 12. 
+.     post `hchan' ("`channel'") ("`y'") (`bval') (`seval') ///
+>         (`bval'-1.96*`seval') (`bval'+1.96*`seval') (`pval') (`fsval') (`nval
+> ')
+ 13. }
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     702.76
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.3429
+                                                  Root MSE        =     1.4145
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_em~_mfg |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |  -.5963601   .0987739    -6.04   0.000    -.7899533   -.4027668
+l_shind_ma~p |  -.0402193   .0131419    -3.06   0.002     -.065977   -.0144616
+l_sh_poped~c |     .01314   .0121955     1.08   0.281    -.0107627    .0370428
+l_sh_popfb~n |   .0303784   .0108416     2.80   0.005     .0091292    .0516275
+ l_sh_empl_f |  -.0058602   .0244684    -0.24   0.811    -.0538175     .042097
+l_sh_rout~33 |  -.2448902   .0637471    -3.84   0.000    -.3698322   -.1199483
+l_task_out~e |  -.0590308   .2369742    -0.25   0.803    -.5234917    .4054301
+  reg_midatl |   .3129509    .281184     1.11   0.266    -.2381596    .8640614
+   reg_encen |   1.260668   .3370427     3.74   0.000     .6000765     1.92126
+   reg_wncen |   1.623558    .372155     4.36   0.000     .8941478    2.352969
+    reg_satl |  -.2882165   .2336566    -1.23   0.217     -.746175    .1697421
+   reg_escen |   1.076234    .334687     3.22   0.001     .4202596    1.732208
+   reg_wscen |   .7316365   .2313699     3.16   0.002     .2781597    1.185113
+   reg_mount |   .4021017    .257306     1.56   0.118    -.1022087    .9064122
+   reg_pacif |   .0268292   .1911115     0.14   0.888    -.3477425    .4014009
+          t2 |  -.2424246   .4005703    -0.61   0.545    -1.027528    .5426787
+       _cons |   6.278515   1.937264     3.24   0.001     2.481546    10.07548
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     518.18
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.3646
+                                                  Root MSE        =      2.246
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_em~nmfg |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |  -.1778668   .1370471    -1.30   0.194    -.4464742    .0907406
+l_shind_ma~p |   .0931116    .026225     3.55   0.000     .0417115    .1445117
+l_sh_poped~c |   .0334249   .0282206     1.18   0.236    -.0218863    .0887362
+l_sh_popfb~n |   .0242157   .0144887     1.67   0.095    -.0041817     .052613
+ l_sh_empl_f |  -.2598392   .0565052    -4.60   0.000    -.3705874   -.1490909
+l_sh_rout~33 |   .0366554    .058163     0.63   0.529    -.0773421    .1506529
+l_task_out~e |   -.032877   .5247667    -0.06   0.950    -1.061401    .9956468
+  reg_midatl |  -1.647535   .4408822    -3.74   0.000    -2.511649   -.7834222
+   reg_encen |  -2.266821   .5617573    -4.04   0.000    -3.367845   -1.165797
+   reg_wncen |  -.8316756   .4008851    -2.07   0.038    -1.617396   -.0459552
+    reg_satl |  -1.743837   .5347158    -3.26   0.001    -2.791861   -.6958133
+   reg_escen |  -2.816149   .6273112    -4.49   0.000    -4.045656   -1.586641
+   reg_wscen |  -2.482061   .4795323    -5.18   0.000    -3.421927   -1.542195
+   reg_mount |  -1.566857   .5283085    -2.97   0.003    -2.602322   -.5313913
+   reg_pacif |  -3.235074   .5844548    -5.54   0.000    -4.380585   -2.089564
+          t2 |   3.001255   .7237422     4.15   0.000     1.582746    4.419763
+       _cons |   15.09279    3.49978     4.31   0.000      8.23335    21.95224
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     647.20
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.4036
+                                                  Root MSE        =     1.0045
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+ d_sh_unempl |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |   .2209424   .0575828     3.84   0.000     .1080821    .3338026
+l_shind_ma~p |  -.0189673   .0094575    -2.01   0.045    -.0375036    -.000431
+l_sh_poped~c |  -.0071864   .0070803    -1.01   0.310    -.0210636    .0066908
+l_sh_popfb~n |   -.022733   .0045557    -4.99   0.000     -.031662   -.0138039
+ l_sh_empl_f |   .0529626   .0147351     3.59   0.000     .0240823    .0818429
+l_sh_rout~33 |    .023665   .0270229     0.88   0.381     -.029299     .076629
+l_task_out~e |   .2596062   .1561585     1.66   0.096    -.0464589    .5656713
+  reg_midatl |   .5189203   .2231468     2.33   0.020     .0815606      .95628
+   reg_encen |   .9489625   .2943751     3.22   0.001     .3719978    1.525927
+   reg_wncen |   .3089727   .2134565     1.45   0.148    -.1093944    .7273398
+    reg_satl |   1.011866   .2219347     4.56   0.000      .576882     1.44685
+   reg_escen |   .6613748   .2305387     2.87   0.004     .2095273    1.113222
+   reg_wscen |   .3711808   .2260064     1.64   0.101    -.0717836    .8141451
+   reg_mount |   .1636328   .2230312     0.73   0.463    -.2735002    .6007659
+   reg_pacif |   .8861759   .2572239     3.45   0.001     .3820264    1.390325
+          t2 |   1.096926   .3321779     3.30   0.001     .4458696    1.747983
+       _cons |  -4.622797   .9849841    -4.69   0.000     -6.55333   -2.692264
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     462.05
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.3860
+                                                  Root MSE        =      2.346
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+   d_sh_nilf |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |   .5532843   .1503293     3.68   0.000     .2586442    .8479243
+l_shind_ma~p |   -.033925   .0236818    -1.43   0.152    -.0803405    .0124905
+l_sh_poped~c |  -.0393785    .029945    -1.32   0.188    -.0980696    .0193125
+l_sh_popfb~n |  -.0318611   .0193718    -1.64   0.100    -.0698291     .006107
+ l_sh_empl_f |   .2127368   .0634234     3.35   0.001     .0884292    .3370443
+l_sh_rout~33 |   .1845696    .069514     2.66   0.008     .0483246    .3208147
+l_task_out~e |  -.1676978   .4924208    -0.34   0.733    -1.132825    .7974293
+  reg_midatl |    .815664   .5147501     1.58   0.113    -.1932278    1.824556
+   reg_encen |   .0571895   .5139003     0.11   0.911    -.9500365    1.064416
+   reg_wncen |  -1.100855   .4191438    -2.63   0.009    -1.922362   -.2793485
+    reg_satl |   1.020187   .3442742     2.96   0.003     .3454223    1.694952
+   reg_escen |   1.078539   .6546276     1.65   0.099    -.2045075    2.361586
+   reg_wscen |   1.379242   .4549606     3.03   0.002      .487536    2.270949
+   reg_mount |   1.001121   .4290002     2.33   0.020     .1602959    1.841946
+   reg_pacif |   2.322068   .4310674     5.39   0.000     1.477191    3.166944
+          t2 |  -3.855756   .8054517    -4.79   0.000    -5.434412   -2.277099
+       _cons |   -16.7485   3.643878    -4.60   0.000    -23.89037   -9.606633
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     357.08
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.4234
+                                                  Root MSE        =     7.0385
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+lnchg_popw~e |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |  -.0501678    .745928    -0.07   0.946     -1.51216    1.411824
+l_shind_ma~p |  -.1453797   .0857153    -1.70   0.090    -.3133786    .0226191
+l_sh_poped~c |  -.1462466   .1089833    -1.34   0.180      -.35985    .0673569
+l_sh_popfb~n |    .028099    .079655     0.35   0.724     -.128022    .1842201
+ l_sh_empl_f |   .3390833   .1477634     2.29   0.022     .0494723    .6286943
+l_sh_rout~33 |  -.2766639   .3395212    -0.81   0.415    -.9421132    .3887853
+l_task_out~e |   4.411909   2.444113     1.81   0.071    -.3784646    9.202282
+  reg_midatl |   .7403077   1.662427     0.45   0.656     -2.51799    3.998605
+   reg_encen |   3.283044   1.970655     1.67   0.096    -.5793696    7.145457
+   reg_wncen |   4.177746     1.6174     2.58   0.010       1.0077    7.347792
+    reg_satl |   11.83609   2.872976     4.12   0.000     6.205161    17.46702
+   reg_escen |   8.847018   2.516257     3.52   0.000     3.915244    13.77879
+   reg_wscen |   12.35929   3.480184     3.55   0.000     5.538253    19.18033
+   reg_mount |   21.65468   3.256824     6.65   0.000     15.27142    28.03794
+   reg_pacif |   9.114066   2.218646     4.11   0.000     4.765599    13.46253
+          t2 |  -.4898397    2.10674    -0.23   0.816    -4.618974    3.639294
+       _cons |   1.235555   10.76471     0.11   0.909    -19.86289      22.334
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     922.61
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.6035
+                                                  Root MSE        =     .39449
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_ssadi~s |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |   .0764181   .0275558     2.77   0.006     .0224098    .1304264
+l_shind_ma~p |   .0014018   .0041351     0.34   0.735    -.0067028    .0095064
+l_sh_poped~c |  -.0130083   .0056346    -2.31   0.021     -.024052   -.0019646
+l_sh_popfb~n |  -.0245424   .0037339    -6.57   0.000    -.0318607    -.017224
+ l_sh_empl_f |  -.0174087   .0093089    -1.87   0.061    -.0356538    .0008364
+l_sh_rout~33 |   .0327549   .0130684     2.51   0.012     .0071413    .0583686
+l_task_out~e |   -.353657    .095296    -3.71   0.000    -.5404337   -.1668804
+  reg_midatl |  -.2934103   .1151866    -2.55   0.011    -.5191718   -.0676487
+   reg_encen |  -.6348069   .1243093    -5.11   0.000    -.8784486   -.3911652
+   reg_wncen |  -.4211359   .1022622    -4.12   0.000    -.6215661   -.2207056
+    reg_satl |  -.3500531   .1199059    -2.92   0.004    -.5850643    -.115042
+   reg_escen |  -.1296193   .2140615    -0.61   0.545    -.5491722    .2899335
+   reg_wscen |  -.3437276   .1333639    -2.58   0.010     -.605116   -.0823392
+   reg_mount |  -.5416087   .1142554    -4.74   0.000     -.765545   -.3176723
+   reg_pacif |  -.2721544   .0980278    -2.78   0.005    -.4642853   -.0800234
+          t2 |   .3659487   .1189953     3.08   0.002     .1327223    .5991751
+       _cons |   2.124105   .8529997     2.49   0.013     .4522565    3.795954
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     186.31
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.4142
+                                                  Root MSE        =     34.049
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_trans_un~c |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |    3.42147   2.261575     1.51   0.130    -1.011135    7.854075
+l_shind_ma~p |  -.7293884   .2375625    -3.07   0.002    -1.195002   -.2637745
+l_sh_poped~c |  -1.179492   .4169185    -2.83   0.005    -1.996638   -.3623471
+l_sh_popfb~n |  -.5488789   .3454404    -1.59   0.112     -1.22593    .1281718
+ l_sh_empl_f |   .7747029   .6789086     1.14   0.254    -.5559336    2.105339
+l_sh_rout~33 |  -1.574322   1.317878    -1.19   0.232    -4.157315     1.00867
+l_task_out~e |   14.80995    8.89237     1.67   0.096    -2.618778    32.23867
+  reg_midatl |   15.93925   8.370422     1.90   0.057    -.4664723    32.34498
+   reg_encen |   29.24145   6.564411     4.45   0.000     16.37544    42.10746
+   reg_wncen |   15.78324   7.433958     2.12   0.034     1.212952    30.35353
+    reg_satl |    12.8654   5.296021     2.43   0.015     2.485389    23.24541
+   reg_escen |   .8458437   8.223709     0.10   0.918    -15.27233    16.96402
+   reg_wscen |    .943547   7.153579     0.13   0.895    -13.07721     14.9643
+   reg_mount |    6.98539   5.665316     1.23   0.218    -4.118425     18.0892
+   reg_pacif |    34.0875   11.07872     3.08   0.002     12.37361     55.8014
+          t2 |   54.69671   13.62975     4.01   0.000      27.9829    81.41052
+       _cons |   37.49243   60.67003     0.62   0.537    -81.41863    156.4035
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =    1131.69
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.6261
+                                                  Root MSE        =     35.158
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_trans~s_pc |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |   8.395178   2.205277     3.81   0.000     4.072916    12.71744
+l_shind_ma~p |  -.2318765   .3685412    -0.63   0.529    -.9542041    .4904511
+l_sh_poped~c |  -.8393977   .5585063    -1.50   0.133     -1.93405    .2552546
+l_sh_popfb~n |  -2.452991    .364372    -6.73   0.000    -3.167146   -1.738835
+ l_sh_empl_f |  -1.762164    .921566    -1.91   0.056      -3.5684    .0440724
+l_sh_rout~33 |   3.993558   1.098815     3.63   0.000     1.839921    6.147194
+l_task_out~e |  -31.03445   8.373617    -3.71   0.000    -47.44643   -14.62246
+  reg_midatl |  -21.86052   10.71561    -2.04   0.041    -42.86273   -.8583227
+   reg_encen |  -59.60574   11.39343    -5.23   0.000    -81.93645   -37.27503
+   reg_wncen |  -42.20356   8.382235    -5.03   0.000    -58.63244   -25.77468
+    reg_satl |  -30.87016   9.966565    -3.10   0.002    -50.40427   -11.33605
+   reg_escen |   -21.8938   15.50552    -1.41   0.158    -52.28405    8.496454
+   reg_wscen |  -38.69198   12.35487    -3.13   0.002    -62.90708   -14.47687
+   reg_mount |  -53.69022   10.09059    -5.32   0.000     -73.4674   -33.91303
+   reg_pacif |  -23.08202   8.659715    -2.67   0.008    -40.05475   -6.109293
+          t2 |   51.27907   10.01079     5.12   0.000     31.65829    70.89985
+       _cons |   159.3593   85.00573     1.87   0.061    -7.248826    325.9675
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =    1009.17
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.7484
+                                                  Root MSE        =     287.04
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_trans~v_pc |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |   57.72965    18.4063     3.14   0.002     21.65396    93.80535
+l_shind_ma~p |  -1.497829   2.559251    -0.59   0.558    -6.513869    3.518212
+l_sh_poped~c |  -7.511242   3.699373    -2.03   0.042    -14.76188   -.2606037
+l_sh_popfb~n |  -5.272347   1.550824    -3.40   0.001    -8.311907   -2.232788
+ l_sh_empl_f |  -16.10832   4.873711    -3.31   0.001    -25.66062   -6.556028
+l_sh_rout~33 |   37.46698   10.67858     3.51   0.000     16.53734    58.39661
+l_task_out~e |  -367.6052   69.60951    -5.28   0.000    -504.0373   -231.1731
+  reg_midatl |  -135.5675   77.12661    -1.76   0.079    -286.7329    15.59788
+   reg_encen |  -408.4995    78.3035    -5.22   0.000    -561.9715   -255.0275
+   reg_wncen |  -243.3191   79.92208    -3.04   0.002    -399.9635   -86.67469
+    reg_satl |  -251.2738   86.85571    -2.89   0.004    -421.5078    -81.0397
+   reg_escen |  -272.6226   97.28231    -2.80   0.005    -463.2924   -81.95275
+   reg_wscen |  -337.5226   88.05483    -3.83   0.000    -510.1069   -164.9383
+   reg_mount |  -490.6041   105.1838    -4.66   0.000    -696.7606   -284.4476
+   reg_pacif |  -353.3804   74.34101    -4.75   0.000    -499.0861   -207.6747
+          t2 |   794.2709   66.10446    12.02   0.000     664.7086    923.8333
+       _cons |   1527.854   381.9628     4.00   0.000     779.2206    2276.487
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     845.70
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.3962
+                                                  Root MSE        =     1929.3
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_av~e_pc_pw |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |  -549.3318   169.3909    -3.24   0.001    -881.3318   -217.3317
+l_shind_ma~p |   20.69947   21.86525     0.95   0.344    -22.15562    63.55457
+l_sh_poped~c |   59.12881   30.79369     1.92   0.055    -1.225707    119.4833
+l_sh_popfb~n |   28.54659   23.14876     1.23   0.218    -16.82414    73.91733
+ l_sh_empl_f |   -37.7558   39.63186    -0.95   0.341    -115.4328    39.92121
+l_sh_rout~33 |  -227.2434   77.26427    -2.94   0.003    -378.6786   -75.80827
+l_task_out~e |   1874.581   569.5451     3.29   0.001     758.2934    2990.869
+  reg_midatl |  -170.1451   432.9441    -0.39   0.694      -1018.7    678.4097
+   reg_encen |   -1241.31   528.3087    -2.35   0.019    -2276.776   -205.8435
+   reg_wncen |  -399.4502   367.9688    -1.09   0.278    -1120.656    321.7554
+    reg_satl |  -1001.957   466.5869    -2.15   0.032     -1916.45   -87.46331
+   reg_escen |  -337.6338   390.8804    -0.86   0.388    -1103.745    428.4777
+   reg_wscen |  -1112.336   445.6409    -2.50   0.013    -1985.776    -238.896
+   reg_mount |  -1481.581   384.7116    -3.85   0.000    -2235.602     -727.56
+   reg_pacif |  -2168.781   567.8917    -3.82   0.000    -3281.829   -1055.734
+          t2 |  -1789.284   715.7892    -2.50   0.012    -3192.205   -386.3629
+       _cons |   11732.81   3011.306     3.90   0.000     5830.757    17634.86
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+
+. postclose `hchan'
+
+. 
+. use "output/tables/extension_adjustment_channels.dta", clear
+
+. format coef se ci_low ci_high p_value first_stage_f %10.4f
+
+. export delimited using "output/tables/extension_adjustment_channels.csv", rep
+> lace
+(note: file output/tables/extension_adjustment_channels.csv not found)
+file output/tables/extension_adjustment_channels.csv saved
+
+. 
+. log close
+      name:  <unnamed>
+       log:  C:\Users\26566\Desktop\kejian\stata_extension_work\output/checks/r
+> esilience_mechanisms.log
+  log type:  text
+ closed on:  20 Jun 2026, 18:46:35
+-------------------------------------------------------------------------------

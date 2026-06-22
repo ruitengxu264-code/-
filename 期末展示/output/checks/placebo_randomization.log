@@ -1,0 +1,3805 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\26566\Desktop\kejian\stata_extension_work\output/checks/p
+> lacebo_randomization.log
+  log type:  text
+ opened on:  20 Jun 2026, 18:43:28
+
+. 
+. * Formal pre-period tests using the future exposure variables supplied by ADH
+> .
+. use "dta/workfile_china_preperiod.dta", clear
+
+. 
+. tempname hpre
+
+. postfile `hpre' str16 period double coef se p_value joint_p_value n ///
+>     using "output/tables/extension_pretrend_tests.dta", replace
+
+. 
+. foreach period in 1970 1980 {
+  2.     ivregress 2sls d_sh_empl_mfg ///
+>         (d_tradeusch_pw_future = d_tradeotch_pw_lag_future) ///
+>         [aw=timepwt48] if yr == `period', cluster(statefip)
+  3.     local bval = _b[d_tradeusch_pw_future]
+  4.     local seval = _se[d_tradeusch_pw_future]
+  5.     local pval = 2 * normal(-abs(`bval' / `seval'))
+  6.     local nval = e(N)
+  7.     post `hpre' ("`period's") (`bval') (`seval') (`pval') (.) (`nval')
+  8. }
+(sum of wgt is   1.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =        722
+                                                  Wald chi2(1)    =       8.34
+                                                  Prob > chi2     =     0.0039
+                                                  R-squared       =     0.0435
+                                                  Root MSE        =      2.166
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_empl_~g |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_tradeusc~e |   .4311331   .1492742     2.89   0.004     .1385611    .7237051
+       _cons |  -.9544705   .3158107    -3.02   0.003    -1.573448   -.3354929
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw_future
+Instruments:   d_tradeotch_pw_lag_future
+(sum of wgt is   1.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =        722
+                                                  Wald chi2(1)    =       1.07
+                                                  Prob > chi2     =     0.3019
+                                                  R-squared       =          .
+                                                  Root MSE        =     2.0811
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_empl_~g |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_tradeusc~e |  -.1295626   .1255041    -1.03   0.302     -.375546    .1164209
+       _cons |  -1.831749   .3306781    -5.54   0.000    -2.479867   -1.183632
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw_future
+Instruments:   d_tradeotch_pw_lag_future
+
+. 
+. ivregress 2sls d_sh_empl_mfg ///
+>     (d_tradeusch_pw_future = d_tradeotch_pw_lag_future) t1980 ///
+>     [aw=timepwt48] if yr >= 1970 & yr < 1990, cluster(statefip)
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(2)    =      62.60
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.1814
+                                                  Root MSE        =     2.1307
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_empl_~g |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_tradeusc~e |    .148424   .0946698     1.57   0.117    -.0371255    .3339735
+       t1980 |  -1.944921   .2470447    -7.87   0.000     -2.42912   -1.460723
+       _cons |  -.4145781   .2992556    -1.39   0.166    -1.001108    .1719521
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw_future
+Instruments:   t1980 d_tradeotch_pw_lag_future
+
+. local bpool = _b[d_tradeusch_pw_future]
+
+. local sepool = _se[d_tradeusch_pw_future]
+
+. local ppool = 2 * normal(-abs(`bpool' / `sepool'))
+
+. local npool = e(N)
+
+. 
+. generate double exp70 = d_tradeusch_pw_future * (yr == 1970)
+
+. generate double exp80 = d_tradeusch_pw_future * (yr == 1980)
+
+. generate double iv70 = d_tradeotch_pw_lag_future * (yr == 1970)
+
+. generate double iv80 = d_tradeotch_pw_lag_future * (yr == 1980)
+
+. ivregress 2sls d_sh_empl_mfg (exp70 exp80 = iv70 iv80) t1980 ///
+>     [aw=timepwt48] if yr >= 1970 & yr < 1990, cluster(statefip)
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(3)    =      70.73
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.1866
+                                                  Root MSE        =      2.124
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_empl_~g |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+       exp70 |   .4311331   .1492742     2.89   0.004     .1385611    .7237051
+       exp80 |  -.1295626   .1255041    -1.03   0.302     -.375546    .1164209
+       t1980 |  -.8772789   .3807513    -2.30   0.021    -1.623538     -.13102
+       _cons |  -.9544705   .3158107    -3.02   0.003    -1.573448   -.3354929
+------------------------------------------------------------------------------
+Instrumented:  exp70 exp80
+Instruments:   t1980 iv70 iv80
+
+. test exp70 exp80
+
+ ( 1)  exp70 = 0
+ ( 2)  exp80 = 0
+
+           chi2(  2) =    9.17
+         Prob > chi2 =    0.0102
+
+. local pjoint = r(p)
+
+. post `hpre' ("1970-1990") (`bpool') (`sepool') (`ppool') (`pjoint') (`npool')
+
+. postclose `hpre'
+
+. 
+. use "output/tables/extension_pretrend_tests.dta", clear
+
+. format coef se p_value joint_p_value %10.4f
+
+. export delimited using "output/tables/extension_pretrend_tests.csv", replace
+(note: file output/tables/extension_pretrend_tests.csv not found)
+file output/tables/extension_pretrend_tests.csv saved
+
+. 
+. * Public package lacks CZ-by-industry shares, so exact industry-shock randomi
+> zation
+. * is not possible. This fallback permutes the observed (exposure, IV) pair ac
+> ross
+. * commuting zones within period. It is a spatial-label placebo, not a design-
+> based
+. * randomization test for the original shift-share estimator.
+. use "dta/workfile_china.dta", clear
+
+. capture confirm variable t2
+
+. if _rc != 0 generate byte t2 = yr == 2000
+
+. 
+. local base l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f ///
+>     l_sh_routine33 l_task_outsource
+
+. ds reg*
+reg_midatl  reg_wncen   reg_escen   reg_mount
+reg_encen   reg_satl    reg_wscen   reg_pacif
+
+. local regions `r(varlist)'
+
+. local full `base' `regions' t2
+
+. 
+. sort yr czone
+
+. by yr: generate long period_order = _n
+
+. tempfile original permutation
+
+. save `original', replace
+(note: file C:\Users\26566\AppData\Local\Temp\ST_12cac_000001.tmp not found)
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000001.tmp saved
+
+. 
+. ivregress 2sls d_sh_empl_mfg (d_tradeusch_pw = d_tradeotch_pw_lag) ///
+>     `full' [aw=timepwt48], cluster(statefip)
+(sum of wgt is   2.0000e+00)
+
+Instrumental variables (2SLS) regression          Number of obs   =      1,444
+                                                  Wald chi2(16)   =     702.76
+                                                  Prob > chi2     =     0.0000
+                                                  R-squared       =     0.3429
+                                                  Root MSE        =     1.4145
+
+                              (Std. Err. adjusted for 48 clusters in statefip)
+------------------------------------------------------------------------------
+             |               Robust
+d_sh_em~_mfg |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+d_t~eusch_pw |  -.5963601   .0987739    -6.04   0.000    -.7899533   -.4027668
+l_shind_ma~p |  -.0402193   .0131419    -3.06   0.002     -.065977   -.0144616
+l_sh_poped~c |     .01314   .0121955     1.08   0.281    -.0107627    .0370428
+l_sh_popfb~n |   .0303784   .0108416     2.80   0.005     .0091292    .0516275
+ l_sh_empl_f |  -.0058602   .0244684    -0.24   0.811    -.0538175     .042097
+l_sh_rout~33 |  -.2448902   .0637471    -3.84   0.000    -.3698322   -.1199483
+l_task_out~e |  -.0590308   .2369742    -0.25   0.803    -.5234917    .4054301
+  reg_midatl |   .3129509    .281184     1.11   0.266    -.2381596    .8640614
+   reg_encen |   1.260668   .3370427     3.74   0.000     .6000765     1.92126
+   reg_wncen |   1.623558    .372155     4.36   0.000     .8941478    2.352969
+    reg_satl |  -.2882165   .2336566    -1.23   0.217     -.746175    .1697421
+   reg_escen |   1.076234    .334687     3.22   0.001     .4202596    1.732208
+   reg_wscen |   .7316365   .2313699     3.16   0.002     .2781597    1.185113
+   reg_mount |   .4021017    .257306     1.56   0.118    -.1022087    .9064122
+   reg_pacif |   .0268292   .1911115     0.14   0.888    -.3477425    .4014009
+          t2 |  -.2424246   .4005703    -0.61   0.545    -1.027528    .5426787
+       _cons |   6.278515   1.937264     3.24   0.001     2.481546    10.07548
+------------------------------------------------------------------------------
+Instrumented:  d_tradeusch_pw
+Instruments:   l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl_f
+               l_sh_routine33 l_task_outsource reg_midatl reg_encen
+               reg_wncen reg_satl reg_escen reg_wscen reg_mount reg_pacif t2
+               d_tradeotch_pw_lag
+
+. local observed = _b[d_tradeusch_pw]
+
+. local observed_se = _se[d_tradeusch_pw]
+
+. 
+. tempname hperm
+
+. postfile `hperm' int replication str16 result_type double coef se first_stage
+> _f ///
+>     using "output/tables/extension_cz_label_placebo.dta", replace
+
+. post `hperm' (0) ("observed") (`observed') (`observed_se') (.)
+
+. 
+. set seed 20260620
+
+. forvalues rep = 1/500 {
+  2.     use `original', clear
+  3.     keep yr d_tradeusch_pw d_tradeotch_pw_lag
+  4.     generate double random_order = runiform()
+  5.     sort yr random_order
+  6.     by yr: generate long period_order = _n
+  7.     rename d_tradeusch_pw d_perm
+  8.     rename d_tradeotch_pw_lag z_perm
+  9.     keep yr period_order d_perm z_perm
+ 10.     save `permutation', replace
+ 11. 
+.     use `original', clear
+ 12.     merge 1:1 yr period_order using `permutation', assert(match) nogen
+ 13.     quietly ivregress 2sls d_sh_empl_mfg (d_perm = z_perm) `full' ///
+>         [aw=timepwt48], cluster(statefip)
+ 14.     local bval = _b[d_perm]
+ 15.     local seval = _se[d_perm]
+ 16.     quietly regress d_perm z_perm `full' [aw=timepwt48], cluster(statefip)
+ 17.     quietly test z_perm
+ 18.     local fsval = r(F)
+ 19.     post `hperm' (`rep') ("cz_label_placebo") (`bval') (`seval') (`fsval')
+ 20. }
+(note: file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp not found)
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+file C:\Users\26566\AppData\Local\Temp\ST_12cac_000002.tmp saved
+
+    Result                           # of obs.
+    -----------------------------------------
+    not matched                             0
+    matched                             1,444  
+    -----------------------------------------
+
+. postclose `hperm'
+
+. 
+. use "output/tables/extension_cz_label_placebo.dta", clear
+
+. generate byte as_extreme = abs(coef) >= abs(`observed') if replication > 0
+(1 missing value generated)
+
+. quietly count if as_extreme == 1 & replication > 0
+
+. local extreme_count = r(N)
+
+. local randomization_p = (`extreme_count' + 1) / (500 + 1)
+
+. generate double randomization_p = `randomization_p' if replication == 0
+(500 missing values generated)
+
+. format coef se first_stage_f randomization_p %10.4f
+
+. export delimited using "output/tables/extension_cz_label_placebo.csv", replac
+> e
+(note: file output/tables/extension_cz_label_placebo.csv not found)
+file output/tables/extension_cz_label_placebo.csv saved
+
+. display "CZ_LABEL_RANDOMIZATION_P=" `randomization_p'
+CZ_LABEL_RANDOMIZATION_P=.00199601
+
+. 
+. log close
+      name:  <unnamed>
+       log:  C:\Users\26566\Desktop\kejian\stata_extension_work\output/checks/p
+> lacebo_randomization.log
+  log type:  text
+ closed on:  20 Jun 2026, 18:44:18
+-------------------------------------------------------------------------------

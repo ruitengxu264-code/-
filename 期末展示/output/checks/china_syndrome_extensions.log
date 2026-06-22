@@ -1,0 +1,242 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/china_syn
+> drome_extensions.log
+  log type:  text
+ opened on:  18 Jun 2026, 17:26:31
+
+. 
+. di "Extension 1: industry-level import growth concentration"
+Extension 1: industry-level import growth concentration
+
+. use "$WORK/dta/sic87dd_trade_data.dta", clear
+(SIC trade data for ADH post collapse of problem SIC industries)
+
+. tab importer
+
+exporters=C |
+     anada, |
+    Central |
+America/Mex |
+ico, China, |
+ Low-Income |
+  Countries |
+ (w/o China |      Freq.     Percent        Cum.
+------------+-----------------------------------
+        OTH |     39,545       54.62       54.62
+        USA |     32,854       45.38      100.00
+------------+-----------------------------------
+      Total |     72,399      100.00
+
+. tab exporter
+
+exporters=C |
+      hina, |
+    Canada, |
+ Mex+CAFTA, |
+Low income, |
+    Rest of |
+      world |      Freq.     Percent        Cum.
+------------+-----------------------------------
+        CAN |     13,315       18.39       18.39
+        CEN |     12,933       17.86       36.25
+        CHN |     13,128       18.13       54.39
+        LOW |     12,873       17.78       72.17
+        ROW |     13,432       18.55       90.72
+        USA |      6,718        9.28      100.00
+------------+-----------------------------------
+      Total |     72,399      100.00
+
+. 
+. preserve
+
+. keep if exporter=="chn" | exporter=="CHN" | exporter=="China"
+(59,271 observations deleted)
+
+. if _N==0 {
+.     restore
+.     preserve
+.     keep if importer=="usa" | importer=="USA" | importer=="US"
+. }
+
+. keep if inlist(year,1991,2000,2007)
+(10,816 observations deleted)
+
+. collapse (sum) imports, by(sic87dd year)
+
+. reshape wide imports, i(sic87dd) j(year)
+(note: j = 1991 2000 2007)
+
+Data                               long   ->   wide
+-----------------------------------------------------------------------------
+Number of obs.                     1173   ->     396
+Number of variables                   3   ->       4
+j variable (3 values)              year   ->   (dropped)
+xij variables:
+                                imports   ->   imports1991 imports2000 imports2
+> 007
+-----------------------------------------------------------------------------
+
+. foreach y in 1991 2000 2007 {
+  2.     cap replace imports`y'=0 if missing(imports`y')
+  3. }
+
+. gen growth_9107=imports2007-imports1991
+
+. gen growth_9100=imports2000-imports1991
+
+. gen growth_0007=imports2007-imports2000
+
+. gsort -growth_9107
+
+. egen total_growth_9107=total(growth_9107)
+
+. gen share_9107=growth_9107/total_growth_9107
+
+. gen cumshare_9107=sum(share_9107)
+
+. gen rank_9107=_n
+
+. export delimited sic87dd growth_9107 share_9107 cumshare_9107 rank_9107 using
+>  "$OUT/extension_shift_share_industry_concentration.csv" if rank_9107<=25, re
+> place
+(note: file C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/extension_
+> shift_share_industry_concentration.csv not found)
+file C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/extension_shift_s
+> hare_industry_concentration.csv saved
+
+. restore
+
+. 
+. di "Extension 2: baseline balance by import exposure"
+Extension 2: baseline balance by import exposure
+
+. use "$WORK/dta/workfile_china.dta", clear
+
+. keep if yr==1990
+(722 observations deleted)
+
+. xtile exposure_group=d_tradeusch_pw [aw=timepwt48], nq(2)
+
+. label define exposure_group 1 "Low exposure" 2 "High exposure"
+
+. label values exposure_group exposure_group
+
+. postfile balance str32 variable double low high diff using "$OUT/baseline_bal
+> ance.dta", replace
+(note: file C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/baseline_b
+> alance.dta not found)
+
+. foreach v in l_shind_manuf_cbp l_sh_popedu_c l_sh_popfborn l_sh_empl l_sh_une
+> mpl l_sh_nilf l_avg_lnwkwage_mfg l_avg_hhincsum_pc_pw {
+  2.     quietly summ `v' [aw=timepwt48] if exposure_group==1
+  3.     local low=r(mean)
+  4.     quietly summ `v' [aw=timepwt48] if exposure_group==2
+  5.     local high=r(mean)
+  6.     local diff=`high'-`low'
+  7.     post balance ("`v'") (`low') (`high') (`diff')
+  8. }
+
+. postclose balance
+
+. use "$OUT/baseline_balance.dta", clear
+
+. export delimited using "$OUT/extension_baseline_balance.csv", replace
+(note: file C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/extension_
+> baseline_balance.csv not found)
+file C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/extension_baselin
+> e_balance.csv saved
+
+. 
+. di "Extension 3: heterogeneity by baseline manufacturing share and education"
+Extension 3: heterogeneity by baseline manufacturing share and education
+
+. use "$WORK/dta/workfile_china.dta", clear
+
+. preserve
+
+. keep if yr==1990
+(722 observations deleted)
+
+. summ l_shind_manuf_cbp [aw=timepwt48], detail
+
+                      l_shind_manuf_cbp
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     4.537823       .6904367
+ 5%      9.95208       .7058136
+10%     11.06386       .8103148       Obs                 722
+25%      14.3982       .8307561       Sum of Wgt.  1.00000001
+
+50%     20.77927                      Mean           20.69466
+                        Largest       Std. Dev.      8.765509
+75%     25.20995       59.06328
+90%     32.22148       60.90015       Variance       76.83415
+95%     37.09002       61.11692       Skewness       .9707596
+99%     51.06567       61.81967       Kurtosis        4.75707
+
+. local med_mfg=r(p50)
+
+. summ l_sh_popedu_c [aw=timepwt48], detail
+
+                        l_sh_popedu_c
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     26.84521       19.94398
+ 5%     32.61608       21.56927
+10%     35.78112       21.68525       Obs                 722
+25%     43.79358       22.68316       Sum of Wgt.  1.00000001
+
+50%     49.45279                      Mean           48.02132
+                        Largest       Std. Dev.      8.112713
+75%     53.06956       62.00963
+90%     57.73343       62.55648       Variance       65.81611
+95%     60.74112       62.89855       Skewness      -.5016656
+99%     62.89855       69.64967       Kurtosis       3.189431
+
+. local med_college=r(p50)
+
+. restore
+
+. 
+. gen high_mfg_base=(l_shind_manuf_cbp>=`med_mfg')
+
+. gen high_college_base=(l_sh_popedu_c>=`med_college')
+
+. 
+. postfile hetero str32 split str16 group double coef se n using "$OUT/heteroge
+> neity_results.dta", replace
+(note: file C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/heterogene
+> ity_results.dta not found)
+
+. foreach split in high_mfg_base high_college_base {
+  2.     foreach g in 0 1 {
+  3.         quietly ivregress 2sls d_sh_empl_mfg (d_tradeusch_pw=d_tradeotch_p
+> w_lag) t2 [aw=timepwt48] if `split'==`g', cluster(statefip)
+  4.         matrix b=e(b)
+  5.         matrix V=e(V)
+  6.         local coef=b[1,"d_tradeusch_pw"]
+  7.         local se=sqrt(V[1,1])
+  8.         local n=e(N)
+  9.         post hetero ("`split'") ("`g'") (`coef') (`se') (`n')
+ 10.     }
+ 11. }
+
+. postclose hetero
+
+. use "$OUT/heterogeneity_results.dta", clear
+
+. export delimited using "$OUT/extension_heterogeneity.csv", replace
+(note: file C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/extension_
+> heterogeneity.csv not found)
+file C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/extension_heterog
+> eneity.csv saved
+
+. 
+. log close
+      name:  <unnamed>
+       log:  C:/Users/26566/Desktop/kejian/stata_tmp/china_extensions/china_syn
+> drome_extensions.log
+  log type:  text
+ closed on:  18 Jun 2026, 17:26:32
+-------------------------------------------------------------------------------

@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:/Users/26566/Desktop/kejian/stata_tmp/stata_dependency_check.log
+  log type:  text
+ opened on:  18 Jun 2026, 17:24:19
+
+. di "Checking Stata dependencies for The China Syndrome replication"
+Checking Stata dependencies for The China Syndrome replication
+
+. which ivregress
+D:\Stata16SE Win64\Stata\ado\base\i\ivregress.ado
+*! version 1.5.0  03dec2018
+
+. which eststo
+C:\Users\26566\ado\plus\e\eststo.ado
+*! version 1.1.0  05nov2008  Ben Jann
+
+. which esttab
+C:\Users\26566\ado\plus\e\esttab.ado
+*! version 2.0.6  02jun2014  Ben Jann
+*! wrapper for estout
+
+. log close
+      name:  <unnamed>
+       log:  C:/Users/26566/Desktop/kejian/stata_tmp/stata_dependency_check.log
+  log type:  text
+ closed on:  18 Jun 2026, 17:24:20
+-------------------------------------------------------------------------------

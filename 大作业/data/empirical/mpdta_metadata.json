@@ -1,0 +1,27 @@
+{
+  "source_url": "https://raw.githubusercontent.com/bcallaway11/did/master/data/mpdta.rda",
+  "paper": "Callaway and Sant'Anna (2021), Difference-in-Differences with Multiple Time Periods",
+  "rows": 2500,
+  "counties": 500,
+  "years": [
+    2003,
+    2004,
+    2005,
+    2006,
+    2007
+  ],
+  "first_treat_values": [
+    0,
+    2004,
+    2006,
+    2007
+  ],
+  "columns": [
+    "year",
+    "countyreal",
+    "lpop",
+    "lemp",
+    "first_treat",
+    "treat"
+  ]
+}

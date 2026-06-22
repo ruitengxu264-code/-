@@ -1,0 +1,6 @@
+data/scenario_*.dta
+*.log
+output/figures/*
+!output/figures/.gitkeep
+output/tables/*
+!output/tables/.gitkeep

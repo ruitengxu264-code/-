@@ -1,0 +1,203 @@
+{"kind":"deck","id":"pr/0z639v","name":"Deck"}
+{"kind":"layout","layoutId":"0a36f343-8cac-43a0-aff6-f3689112bc4c","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"624ebdca-57ad-422e-938b-262f825365bc","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/4lwmkf","slide":1,"title":"期末展示","textShapes":6}
+{"kind":"textbox","id":"sh/5wjudg7a","slide":1,"text":"期末展示","textPreview":"期末展示","textChars":4,"textLines":1,"bbox":[70,58,600,24]}
+{"kind":"textbox","id":"sh/y90je9cv","slide":1,"text":"The China Syndrome\n复现与扩展","textPreview":"The China Syndrome | 复现与扩展","textChars":24,"textLines":2,"bbox":[70,170,760,150]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":1,"text":"Autor, Dorn and Hanson (2013, AER)\n15-20 分钟汇报草稿","textPreview":"Autor, Dorn and Hanson (2013, AER) | 15-20 分钟汇报草稿","textChars":47,"textLines":2,"bbox":[74,342,760,110]}
+{"kind":"shape","id":"sh/gn29gr2p","slide":1,"bbox":[880,150,260,260]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":1,"text":"ADH\n2013\nAER","textPreview":"ADH | 2013 | AER","textChars":12,"textLines":3,"bbox":[922,203,176,145]}
+{"kind":"textbox","id":"sh/yhgn29gr","slide":1,"text":"The China Syndrome replication and extensions | 1/14","textPreview":"The China Syndrome replication and extensions | 1/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":1,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/4lwmkf","slide":1,"text":""}
+{"kind":"slide","id":"sl/uz2aoq","slide":2,"title":"Background","textShapes":6}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":2,"text":"Background","textPreview":"Background","textChars":10,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":2,"text":"研究背景: 中国进口冲击与美国制造业衰退","textPreview":"研究背景: 中国进口冲击与美国制造业衰退","textChars":20,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/qh0fepkz","slide":2,"text":"问题不是“中国贸易是否重要”, 而是地方劳动力市场如何承受冲击。","textPreview":"问题不是“中国贸易是否重要”, 而是地方劳动力市场如何承受冲击。","textChars":32,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/1w7mp0bi","slide":2,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":2,"text":"• 1990-2007 年中国出口快速扩张, 美国制造业就业同步下降。\n\n• 不同 commuting zones 的初始产业结构不同, 暴露于中国进口竞争的程度不同。\n\n• 论文把这种地区差异用于识别贸易冲击对就业、工资、劳动参与和转移支付的影响。","textPreview":"• 1990-2007 年中国出口快速扩张, 美国制造业就业同步下降。 |  | • 不同 commuting zones 的初始产业结构不同, 暴露于中国进口竞争的程度不同。 |  | • 论文把这种地区差异用于识别贸易冲击对就业、工资、劳动参与和转移支付的影响。","textChars":125,"textLines":5,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/jqh0fepk","slide":2,"text":"The China Syndrome replication and extensions | 2/14","textPreview":"The China Syndrome replication and extensions | 2/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/q5o7qpg3","slide":2,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/uz2aoq","slide":2,"text":""}
+{"kind":"slide","id":"sl/tyxc1y","slide":3,"title":"Research memo","textShapes":6}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":3,"text":"Research memo","textPreview":"Research memo","textChars":13,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":3,"text":"我的初始思考: 为什么值得怀疑和检验","textPreview":"我的初始思考: 为什么值得怀疑和检验","textChars":18,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":3,"text":"展示要先提出自己的问题, 再复现原文。","textPreview":"展示要先提出自己的问题, 再复现原文。","textChars":19,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/vahoza1g","slide":3,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":3,"text":"• 高制造业地区可能更受冲击, 但它们也可能本来就在长期衰退。\n\n• Shift-share IV 可能由少数行业主导, 识别来源需要拆开看。\n\n• 平均效应可能掩盖地区脆弱性: 制造业占比、教育结构和收入基础会影响冲击后调整能力。","textPreview":"• 高制造业地区可能更受冲击, 但它们也可能本来就在长期衰退。 |  | • Shift-share IV 可能由少数行业主导, 识别来源需要拆开看。 |  | • 平均效应可能掩盖地区脆弱性: 制造业占比、教育结构和收入基础会影响冲击后调整能力。","textChars":116,"textLines":5,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":3,"text":"The China Syndrome replication and extensions | 3/14","textPreview":"The China Syndrome replication and extensions | 3/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":3,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/tyxc1y","slide":3,"text":""}
+{"kind":"slide","id":"sl/h4gkn4","slide":4,"title":"Paper","textShapes":6}
+{"kind":"textbox","id":"sh/e1w7mp0b","slide":4,"text":"Paper","textPreview":"Paper","textChars":5,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/psfil0rq","slide":4,"text":"原文研究问题与核心结论","textPreview":"原文研究问题与核心结论","textChars":11,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/w7mp0bi9","slide":4,"text":"ADH 估计中国进口竞争对美国地方劳动力市场的因果影响。","textPreview":"ADH 估计中国进口竞争对美国地方劳动力市场的因果影响。","textChars":28,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/7adsji5s","slide":4,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/epkzupwb","slide":4,"text":"• 处理变量: commuting zone 层面的中国进口暴露度。\n\n• 工具变量: 其他高收入国家从中国进口增长, 与美国地区初始产业结构结合。\n\n• 核心结论: 更高中国进口暴露导致制造业就业下降, 失业和退出劳动力市场上升, 转移支付增加。","textPreview":"• 处理变量: commuting zone 层面的中国进口暴露度。 |  | • 工具变量: 其他高收入国家从中国进口增长, 与美国地区初始产业结构结合。 |  | • 核心结论: 更高中国进口暴露导致制造业就业下降, 失业和退出劳动力市场上升, 转移支付增加。","textChars":124,"textLines":5,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/pg3ex0nu","slide":4,"text":"The China Syndrome replication and extensions | 4/14","textPreview":"The China Syndrome replication and extensions | 4/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/wval87ed","slide":4,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/h4gkn4","slide":4,"text":""}
+{"kind":"slide","id":"sl/xv9dpy","slide":5,"title":"Data","textShapes":8}
+{"kind":"textbox","id":"sh/upwb2hwf","slide":5,"text":"Data","textPreview":"Data","textChars":4,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/5gbq1ory","slide":5,"text":"数据结构: commuting zones、行业结构、1990-2007","textPreview":"数据结构: commuting zones、行业结构、1990-2007","textChars":36,"textLines":1,"bbox":[70,72,1000,54]}
+{"kind":"shape","id":"sh/cvixczed","slide":5,"bbox":[70,165,540,430]}
+{"kind":"shape","id":"sh/nyd0z610","slide":5,"bbox":[670,165,540,430]}
+{"kind":"textbox","id":"sh/udg7adsj","slide":5,"text":"核心数据","textPreview":"核心数据","textChars":4,"textLines":1,"bbox":[102,200,470,32]}
+{"kind":"textbox","id":"sh/54zidony","slide":5,"text":"• 722 个 commuting zones, 两个主要时期: 1990s 和 2000s。\n\n• 核心数据文件: workfile_china.dta 和 workfile_china_preperiod.dta。\n\n• 行业贸易数据: sic87dd_trade_data.dta。","textPreview":"• 722 个 commuting zones, 两个主要时期: 1990s 和 2000s。 |  | • 核心数据文件: workfile_china.dta 和 workfile_china_preperiod.dta。 |  | • 行业贸易数据: sic87dd_...","textChars":144,"textLines":5,"bbox":[104,252,470,300]}
+{"kind":"textbox","id":"sh/cj6tovah","slide":5,"text":"本项目审计结果","textPreview":"本项目审计结果","textChars":7,"textLines":1,"bbox":[702,200,470,32]}
+{"kind":"textbox","id":"sh/judg7ads","slide":5,"text":"• 已下载作者公开镜像并保留原始 zip。\n\n• 已确认 .do, .dta, .log, .scsv, .xls, .pdf 文件齐全。\n\n• 已用 Stata 16 SE 跑通作者核心脚本。","textPreview":"• 已下载作者公开镜像并保留原始 zip。 |  | • 已确认 .do, .dta, .log, .scsv, .xls, .pdf 文件齐全。 |  | • 已用 Stata 16 SE 跑通作者核心脚本。","textChars":97,"textLines":5,"bbox":[704,252,470,300]}
+{"kind":"textbox","id":"sh/u9knih4b","slide":5,"text":"The China Syndrome replication and extensions | 5/14","textPreview":"The China Syndrome replication and extensions | 5/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/47y1kre1","slide":5,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/xv9dpy","slide":5,"text":""}
+{"kind":"slide","id":"sl/5qazxp","slide":6,"title":"Identification","textShapes":6}
+{"kind":"textbox","id":"sh/lc7u54zi","slide":6,"text":"Identification","textPreview":"Identification","textChars":14,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/eloj2t83","slide":6,"text":"识别策略: import exposure 与 shift-share IV","textPreview":"识别策略: import exposure 与 shift-share IV","textChars":38,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/36hcrmhk","slide":6,"text":"暴露度 = 初始地区行业结构 × 行业层面中国进口增长。","textPreview":"暴露度 = 初始地区行业结构 × 行业层面中国进口增长。","textChars":28,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/wfyxobm5","slide":6,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/l0rqd4vm","slide":6,"text":"• 原文用地区初始产业 specialization 产生 cross-market variation。\n\n• 用其他高收入国家从中国进口增长作为工具变量, 目标是隔离中国供给侧冲击。\n\n• 关键假设: 工具变量不通过共同需求、技术趋势或地区长期趋势直接影响美国地方就业结果。","textPreview":"• 原文用地区初始产业 specialization 产生 cross-market variation。 |  | • 用其他高收入国家从中国进口增长作为工具变量, 目标是隔离中国供给侧冲击。 |  | • 关键假设: 工具变量不通过共同需求、技术趋势或地区长期趋势直接影...","textChars":139,"textLines":5,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":6,"text":"The China Syndrome replication and extensions | 6/14","textPreview":"The China Syndrome replication and extensions | 6/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/7u54zido","slide":6,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/5qazxp","slide":6,"text":""}
+{"kind":"slide","id":"sl/e2ieue","slide":7,"title":"Replication","textShapes":6}
+{"kind":"textbox","id":"sh/r2p8nqxs","slide":7,"text":"Replication","textPreview":"Replication","textChars":11,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/kjm1cfa9","slide":7,"text":"原文核心结果复现","textPreview":"原文核心结果复现","textChars":8,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/94fu18jq","slide":7,"text":"复现主线使用 Stata 原始 do 文件, 而不是重写近似模型。","textPreview":"复现主线使用 Stata 原始 do 文件, 而不是重写近似模型。","textChars":33,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/2p8nqxs7","slide":7,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/ra5gbq1o","slide":7,"text":"• 已运行 czone_analysis_ipw_final.do, 生成核心表格 .scsv。\n\n• 已运行 czone_analysis_preperiod_final.do, 生成 pre-period 表格。\n\n• 复现输出位于 output/tables; Stata 日志位于 output/checks。","textPreview":"• 已运行 czone_analysis_ipw_final.do, 生成核心表格 .scsv。 |  | • 已运行 czone_analysis_preperiod_final.do, 生成 pre-period 表格。 |  | • 复现输出位于 output/tab...","textChars":159,"textLines":5,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/gvy90je9","slide":7,"text":"The China Syndrome replication and extensions | 7/14","textPreview":"The China Syndrome replication and extensions | 7/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/9gr2p8nq","slide":7,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/e2ieue","slide":7,"text":""}
+{"kind":"slide","id":"sl/eny3jm","slide":8,"title":"Replication audit","textShapes":6}
+{"kind":"textbox","id":"sh/sneloj2t","slide":8,"text":"Replication audit","textPreview":"Replication audit","textChars":17,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/32lszqtc","slide":8,"text":"复现核对: 与原文输出是否一致","textPreview":"复现核对: 与原文输出是否一致","textChars":15,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/ahoza1gv","slide":8,"text":"当前核对基于作者脚本生成表和日志。","textPreview":"当前核对基于作者脚本生成表和日志。","textChars":17,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/lkjm1cfa","slide":8,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/szqtcj6t","slide":8,"text":"• Stata 依赖 ivregress, eststo, esttab 均可用。\n\n• 核心 log 无批处理级中断, 生成 tab_ipw_empl.scsv 等表格。\n\n• 下一步人工精核: 将 PPT 中选用的核心列与论文表格逐项核对。","textPreview":"• Stata 依赖 ivregress, eststo, esttab 均可用。 |  | • 核心 log 无批处理级中断, 生成 tab_ipw_empl.scsv 等表格。 |  | • 下一步人工精核: 将 PPT 中选用的核心列与论文表格逐项核对。","textChars":122,"textLines":5,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/3ex0nuxc","slide":8,"text":"The China Syndrome replication and extensions | 8/14","textPreview":"The China Syndrome replication and extensions | 8/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/at47y1kr","slide":8,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/eny3jm","slide":8,"text":""}
+{"kind":"slide","id":"sl/iqlfxa","slide":9,"title":"Critique","textShapes":6}
+{"kind":"textbox","id":"sh/3ylc7u54","slide":9,"text":"Critique","textPreview":"Critique","textChars":8,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/sji5snel","slide":9,"text":"批判 1: shift-share IV 的识别来源风险","textPreview":"批判 1: shift-share IV 的识别来源风险","textChars":28,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/h4byhgn2","slide":9,"text":"shift-share 设计不是黑箱; 需要问贡献来自哪里。","textPreview":"shift-share 设计不是黑箱; 需要问贡献来自哪里。","textChars":30,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/a5gbq1or","slide":9,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/3m94fu18","slide":9,"text":"• 如果少数行业贡献了大部分中国进口增长, 估计更依赖这些行业。\n\n• 如果这些行业同时经历技术替代或全球需求变化, 排除限制会更难 defend。\n\n• 因此先做行业层面中国进口增长集中度诊断。","textPreview":"• 如果少数行业贡献了大部分中国进口增长, 估计更依赖这些行业。 |  | • 如果这些行业同时经历技术替代或全球需求变化, 排除限制会更难 defend。 |  | • 因此先做行业层面中国进口增长集中度诊断。","textChars":98,"textLines":5,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/s72x4nap","slide":9,"text":"The China Syndrome replication and extensions | 9/14","textPreview":"The China Syndrome replication and extensions | 9/14","textChars":52,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/lszqtcj6","slide":9,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/iqlfxa","slide":9,"text":""}
+{"kind":"slide","id":"sl/5wd8a8","slide":10,"title":"Extension 1","textShapes":36}
+{"kind":"textbox","id":"sh/pwb2hwfy","slide":10,"text":"Extension 1","textPreview":"Extension 1","textChars":11,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/i5sneloj","slide":10,"text":"扩展 1: 行业集中度诊断","textPreview":"扩展 1: 行业集中度诊断","textChars":13,"textLines":1,"bbox":[70,72,1000,54]}
+{"kind":"textbox","id":"sh/7qpg3ex0","slide":10,"text":"Top industries by 1991-2007 China import growth contribution","textPreview":"Top industries by 1991-2007 China import growth contribution","textChars":60,"textLines":1,"bbox":[72,128,1000,30]}
+{"kind":"shape","id":"sh/wjudg7ad","slide":10,"bbox":[70,175,1140,420]}
+{"kind":"textbox","id":"sh/p4r65wju","slide":10,"text":"3571","textPreview":"3571","textChars":4,"textLines":1,"bbox":[105,215,80,22]}
+{"kind":"shape","id":"sh/ed8v6psf","slide":10,"bbox":[195,215,520,20]}
+{"kind":"textbox","id":"sh/7y1kre1w","slide":10,"text":"7.9%","textPreview":"7.9%","textChars":4,"textLines":1,"bbox":[730,215,80,22]}
+{"kind":"textbox","id":"sh/0nuxc3yl","slide":10,"text":"cum 7.9%","textPreview":"cum 7.9%","textChars":8,"textLines":1,"bbox":[820,215,130,22]}
+{"kind":"textbox","id":"sh/p8nqxs72","slide":10,"text":"3663","textPreview":"3663","textChars":4,"textLines":1,"bbox":[105,248,80,22]}
+{"kind":"shape","id":"sh/xobm58z2","slide":10,"bbox":[195,248,324.32,20]}
+{"kind":"textbox","id":"sh/83itgfml","slide":10,"text":"4.9%","textPreview":"4.9%","textChars":4,"textLines":1,"bbox":[730,248,80,22]}
+{"kind":"textbox","id":"sh/fil0rqd4","slide":10,"text":"cum 12.9%","textPreview":"cum 12.9%","textChars":9,"textLines":1,"bbox":[820,248,130,22]}
+{"kind":"textbox","id":"sh/qxs72x4n","slide":10,"text":"3944","textPreview":"3944","textChars":4,"textLines":1,"bbox":[105,281,80,22]}
+{"kind":"shape","id":"sh/x0nuxc3y","slide":10,"bbox":[195,281,322.16,20]}
+{"kind":"textbox","id":"sh/4fu18jqh","slide":10,"text":"4.9%","textPreview":"4.9%","textChars":4,"textLines":1,"bbox":[730,281,80,22]}
+{"kind":"textbox","id":"sh/fu18jqh0","slide":10,"text":"cum 17.8%","textPreview":"cum 17.8%","textChars":9,"textLines":1,"bbox":[820,281,130,22]}
+{"kind":"textbox","id":"sh/m94fu18j","slide":10,"text":"3651","textPreview":"3651","textChars":4,"textLines":1,"bbox":[105,314,80,22]}
+{"kind":"shape","id":"sh/xc3ylc7u","slide":10,"bbox":[195,314,294.33,20]}
+{"kind":"textbox","id":"sh/4r65wjud","slide":10,"text":"4.5%","textPreview":"4.5%","textChars":4,"textLines":1,"bbox":[730,314,80,22]}
+{"kind":"textbox","id":"sh/032lszqt","slide":10,"text":"cum 22.3%","textPreview":"cum 22.3%","textChars":9,"textLines":1,"bbox":[820,314,130,22]}
+{"kind":"textbox","id":"sh/tovahoza","slide":10,"text":"2599","textPreview":"2599","textChars":4,"textLines":1,"bbox":[105,347,80,22]}
+{"kind":"shape","id":"sh/ixczed8v","slide":10,"bbox":[195,347,230.49,20]}
+{"kind":"textbox","id":"sh/bi9s36hc","slide":10,"text":"3.5%","textPreview":"3.5%","textChars":4,"textLines":1,"bbox":[730,347,80,22]}
+{"kind":"textbox","id":"sh/0fepkzup","slide":10,"text":"cum 25.8%","textPreview":"cum 25.8%","textChars":9,"textLines":1,"bbox":[820,347,130,22]}
+{"kind":"textbox","id":"sh/p0bi9s36","slide":10,"text":"3679","textPreview":"3679","textChars":4,"textLines":1,"bbox":[105,380,80,22]}
+{"kind":"shape","id":"sh/i9s36hcr","slide":10,"bbox":[195,380,222.62,20]}
+{"kind":"textbox","id":"sh/bulwval8","slide":10,"text":"3.4%","textPreview":"3.4%","textChars":4,"textLines":1,"bbox":[730,380,80,22]}
+{"kind":"textbox","id":"sh/0je9cvix","slide":10,"text":"cum 29.2%","textPreview":"cum 29.2%","textChars":9,"textLines":1,"bbox":[820,380,130,22]}
+{"kind":"textbox","id":"sh/t47y1kre","slide":10,"text":"3577","textPreview":"3577","textChars":4,"textLines":1,"bbox":[105,413,80,22]}
+{"kind":"shape","id":"sh/zqtcj6to","slide":10,"bbox":[195,413,191.28,20]}
+{"kind":"textbox","id":"sh/65wjudg7","slide":10,"text":"2.9%","textPreview":"2.9%","textChars":4,"textLines":1,"bbox":[730,413,80,22]}
+{"kind":"textbox","id":"sh/hwfyxobm","slide":10,"text":"cum 32.1%","textPreview":"cum 32.1%","textChars":9,"textLines":1,"bbox":[820,413,130,22]}
+{"kind":"textbox","id":"sh/obm58z25","slide":10,"text":"3661","textPreview":"3661","textChars":4,"textLines":1,"bbox":[105,446,80,22]}
+{"kind":"shape","id":"sh/zed8v6ps","slide":10,"bbox":[195,446,183.74,20]}
+{"kind":"textbox","id":"sh/6xkf6dcb","slide":10,"text":"2.8%","textPreview":"2.8%","textChars":4,"textLines":1,"bbox":[730,446,80,22]}
+{"kind":"textbox","id":"sh/hk3q5o7q","slide":10,"text":"cum 34.9%","textPreview":"cum 34.9%","textChars":9,"textLines":1,"bbox":[820,446,130,22]}
+{"kind":"textbox","id":"sh/oza1gvy9","slide":10,"text":"3555","textPreview":"3555","textChars":4,"textLines":1,"bbox":[105,479,80,22]}
+{"kind":"shape","id":"sh/z61032ls","slide":10,"bbox":[195,479,173.24,20]}
+{"kind":"textbox","id":"sh/al87ed8b","slide":10,"text":"2.6%","textPreview":"2.6%","textChars":4,"textLines":1,"bbox":[730,479,80,22]}
+{"kind":"textbox","id":"sh/qpg3ex0n","slide":10,"text":"cum 37.6%","textPreview":"cum 37.6%","textChars":9,"textLines":1,"bbox":[820,479,130,22]}
+{"kind":"textbox","id":"sh/fa9w3m94","slide":10,"text":"3089","textPreview":"3089","textChars":4,"textLines":1,"bbox":[105,512,80,22]}
+{"kind":"shape","id":"sh/8v6psfil","slide":10,"bbox":[195,512,106.17,20]}
+{"kind":"textbox","id":"sh/xczed8v6","slide":10,"text":"1.6%","textPreview":"1.6%","textChars":4,"textLines":1,"bbox":[730,512,80,22]}
+{"kind":"textbox","id":"sh/qd4vmtwr","slide":10,"text":"cum 39.2%","textPreview":"cum 39.2%","textChars":9,"textLines":1,"bbox":[820,512,130,22]}
+{"kind":"textbox","id":"sh/fyxobm58","slide":10,"text":"解释: 前 10 个行业合计贡献约 39.2% 的 1991-2007 中国进口增长。识别来源存在一定集中度。","textPreview":"解释: 前 10 个行业合计贡献约 39.2% 的 1991-2007 中国进口增长。识别来源存在一定集中度。","textChars":55,"textLines":1,"bbox":[105,565,980,30]}
+{"kind":"textbox","id":"sh/8jqh0fep","slide":10,"text":"The China Syndrome replication and extensions | 10/14","textPreview":"The China Syndrome replication and extensions | 10/14","textChars":53,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/x4nap4r6","slide":10,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/5wd8a8","slide":10,"text":""}
+{"kind":"slide","id":"sl/jmu43y","slide":11,"title":"Critique","textShapes":6}
+{"kind":"textbox","id":"sh/6psfil0r","slide":11,"text":"Critique","textPreview":"Critique","textChars":8,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/dcbulwva","slide":11,"text":"批判 2: 高暴露地区是否本来不同","textPreview":"批判 2: 高暴露地区是否本来不同","textChars":17,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/kre1w7mp","slide":11,"text":"暴露度来自初始产业结构, 这也是潜在混杂来源。","textPreview":"暴露度来自初始产业结构, 这也是潜在混杂来源。","textChars":23,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/vixczed8","slide":11,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/2x4nap4r","slide":11,"text":"• 高暴露地区 1990 年制造业占比明显更高。\n\n• 如果这些地区在冲击前已有就业下降趋势, 进口冲击估计会混入地区长期衰退。\n\n• 因此需要基期平衡和 pre-period 检查共同支持识别。","textPreview":"• 高暴露地区 1990 年制造业占比明显更高。 |  | • 如果这些地区在冲击前已有就业下降趋势, 进口冲击估计会混入地区长期衰退。 |  | • 因此需要基期平衡和 pre-period 检查共同支持识别。","textChars":98,"textLines":5,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/donyd0z6","slide":11,"text":"The China Syndrome replication and extensions | 11/14","textPreview":"The China Syndrome replication and extensions | 11/14","textChars":53,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/k3q5o7qp","slide":11,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/jmu43y","slide":11,"text":""}
+{"kind":"slide","id":"sl/u2pk56","slide":12,"title":"Extension 2","textShapes":16}
+{"kind":"textbox","id":"sh/18jqh0fe","slide":12,"text":"Extension 2","textPreview":"Extension 2","textChars":11,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/qh0fepkz","slide":12,"text":"扩展 2: 基期平衡与 pre-period 检查","textPreview":"扩展 2: 基期平衡与 pre-period 检查","textChars":25,"textLines":1,"bbox":[70,72,1000,54]}
+{"kind":"shape","id":"sh/j2t83itg","slide":12,"bbox":[70,160,1140,445]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":12,"text":"1990 baseline: High exposure minus low exposure","textPreview":"1990 baseline: High exposure minus low exposure","textChars":47,"textLines":1,"bbox":[105,195,700,30]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":12,"text":"l_shind_manuf_cbp","textPreview":"l_shind_manuf_cbp","textChars":17,"textLines":1,"bbox":[105,245,260,24]}
+{"kind":"textbox","id":"sh/q5o7qpg3","slide":12,"text":"9.036","textPreview":"9.036","textChars":5,"textLines":1,"bbox":[390,245,120,24]}
+{"kind":"shape","id":"sh/jqh0fepk","slide":12,"bbox":[530,248,295.15,16]}
+{"kind":"textbox","id":"sh/c3ylc7u5","slide":12,"text":"l_sh_popedu_c","textPreview":"l_sh_popedu_c","textChars":13,"textLines":1,"bbox":[105,293,260,24]}
+{"kind":"textbox","id":"sh/1kre1w7m","slide":12,"text":"-1.348","textPreview":"-1.348","textChars":6,"textLines":1,"bbox":[390,293,120,24]}
+{"kind":"shape","id":"sh/5o7qpg3e","slide":12,"bbox":[530,296,49.13,16]}
+{"kind":"textbox","id":"sh/g3ex0nux","slide":12,"text":"l_sh_unempl","textPreview":"l_sh_unempl","textChars":11,"textLines":1,"bbox":[105,341,260,24]}
+{"kind":"textbox","id":"sh/nih4byhg","slide":12,"text":"-0.106","textPreview":"-0.106","textChars":6,"textLines":1,"bbox":[390,341,120,24]}
+{"kind":"shape","id":"sh/yxobm58z","slide":12,"bbox":[530,344,9.4,16]}
+{"kind":"textbox","id":"sh/9cvixcze","slide":12,"text":"l_sh_nilf","textPreview":"l_sh_nilf","textChars":9,"textLines":1,"bbox":[105,389,260,24]}
+{"kind":"textbox","id":"sh/gr2p8nqx","slide":12,"text":"-1.435","textPreview":"-1.435","textChars":6,"textLines":1,"bbox":[390,389,120,24]}
+{"kind":"shape","id":"sh/r65wjudg","slide":12,"bbox":[530,392,51.92,16]}
+{"kind":"textbox","id":"sh/ylc7u54z","slide":12,"text":"l_avg_lnwkwage_mfg","textPreview":"l_avg_lnwkwage_mfg","textChars":18,"textLines":1,"bbox":[105,437,260,24]}
+{"kind":"textbox","id":"sh/90je9cvi","slide":12,"text":"-0.013","textPreview":"-0.013","textChars":6,"textLines":1,"bbox":[390,437,120,24]}
+{"kind":"shape","id":"sh/gfmlkjm1","slide":12,"bbox":[530,440,6.43,16]}
+{"kind":"textbox","id":"sh/gn29gr2p","slide":12,"text":"Pre-period 脚本已运行: tab_ipw_mfg_byperiod.scsv。PPT 精修时可把其中 1970/1980 结果作为预趋势证据。","textPreview":"Pre-period 脚本已运行: tab_ipw_mfg_byperiod.scsv。PPT 精修时可把其中 1970/1980 结果作为预趋势证据。","textChars":76,"textLines":1,"bbox":[105,535,980,38]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":12,"text":"The China Syndrome replication and extensions | 12/14","textPreview":"The China Syndrome replication and extensions | 12/14","textChars":53,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/yhgn29gr","slide":12,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/u2pk56","slide":12,"text":""}
+{"kind":"slide","id":"sl/7asqo4","slide":13,"title":"Extension 3","textShapes":18}
+{"kind":"textbox","id":"sh/neloj2t8","slide":13,"text":"Extension 3","textPreview":"Extension 3","textChars":11,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/czed8v6p","slide":13,"text":"扩展 3: 异质性分析, 哪些地区更脆弱","textPreview":"扩展 3: 异质性分析, 哪些地区更脆弱","textChars":20,"textLines":1,"bbox":[70,72,1080,54]}
+{"kind":"shape","id":"sh/5kb6xkf6","slide":13,"bbox":[70,165,1140,430]}
+{"kind":"textbox","id":"sh/u54zidon","slide":13,"text":"2SLS estimates by baseline characteristics","textPreview":"2SLS estimates by baseline characteristics","textChars":42,"textLines":1,"bbox":[105,200,700,30]}
+{"kind":"textbox","id":"sh/nqxs72x4","slide":13,"text":"high_mfg_base = 0","textPreview":"high_mfg_base = 0","textChars":17,"textLines":1,"bbox":[105,255,300,24]}
+{"kind":"textbox","id":"sh/cbulwval","slide":13,"text":"-0.781","textPreview":"-0.781","textChars":6,"textLines":1,"bbox":[420,255,100,24]}
+{"kind":"textbox","id":"sh/5sneloj2","slide":13,"text":"se 0.088, n 763","textPreview":"se 0.088, n 763","textChars":15,"textLines":1,"bbox":[540,255,220,24]}
+{"kind":"shape","id":"sh/y90je9cv","slide":13,"bbox":[790,258,203.19,16]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":13,"text":"high_mfg_base = 1","textPreview":"high_mfg_base = 1","textChars":17,"textLines":1,"bbox":[105,313,300,24]}
+{"kind":"textbox","id":"sh/36hcrmhk","slide":13,"text":"-0.482","textPreview":"-0.482","textChars":6,"textLines":1,"bbox":[420,313,100,24]}
+{"kind":"textbox","id":"sh/eloj2t83","slide":13,"text":"se 0.122, n 681","textPreview":"se 0.122, n 681","textChars":15,"textLines":1,"bbox":[540,313,220,24]}
+{"kind":"shape","id":"sh/lc7u54zi","slide":13,"bbox":[790,316,125.38,16]}
+{"kind":"textbox","id":"sh/wra5gbq1","slide":13,"text":"high_college_base = 0","textPreview":"high_college_base = 0","textChars":21,"textLines":1,"bbox":[105,371,300,24]}
+{"kind":"textbox","id":"sh/7u54zido","slide":13,"text":"-0.810","textPreview":"-0.810","textChars":6,"textLines":1,"bbox":[420,371,100,24]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":13,"text":"se 0.161, n 947","textPreview":"se 0.161, n 947","textChars":15,"textLines":1,"bbox":[540,371,220,24]}
+{"kind":"shape","id":"sh/l0rqd4vm","slide":13,"bbox":[790,374,210.66,16]}
+{"kind":"textbox","id":"sh/wfyxobm5","slide":13,"text":"high_college_base = 1","textPreview":"high_college_base = 1","textChars":21,"textLines":1,"bbox":[105,429,300,24]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":13,"text":"-0.669","textPreview":"-0.669","textChars":6,"textLines":1,"bbox":[420,429,100,24]}
+{"kind":"textbox","id":"sh/e1w7mp0b","slide":13,"text":"se 0.068, n 497","textPreview":"se 0.068, n 497","textChars":15,"textLines":1,"bbox":[540,429,220,24]}
+{"kind":"shape","id":"sh/qxs72x4n","slide":13,"bbox":[790,432,173.88,16]}
+{"kind":"textbox","id":"sh/fil0rqd4","slide":13,"text":"解释: 分组结果用于说明平均效应背后存在地区脆弱性差异, 不是替代原文主估计。","textPreview":"解释: 分组结果用于说明平均效应背后存在地区脆弱性差异, 不是替代原文主估计。","textChars":39,"textLines":1,"bbox":[105,540,980,30]}
+{"kind":"textbox","id":"sh/83itgfml","slide":13,"text":"The China Syndrome replication and extensions | 13/14","textPreview":"The China Syndrome replication and extensions | 13/14","textChars":53,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/xobm58z2","slide":13,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/7asqo4","slide":13,"text":""}
+{"kind":"slide","id":"sl/31rwkp","slide":14,"title":"Conclusion","textShapes":6}
+{"kind":"textbox","id":"sh/ulwval87","slide":14,"text":"Conclusion","textPreview":"Conclusion","textChars":10,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/1cfa9w3m","slide":14,"text":"结论与 AI 工作流披露","textPreview":"结论与 AI 工作流披露","textChars":12,"textLines":1,"bbox":[70,72,980,54]}
+{"kind":"textbox","id":"sh/crmhk3q5","slide":14,"text":"结论定位: 补充和诊断, 不是直接推翻原文。","textPreview":"结论定位: 补充和诊断, 不是直接推翻原文。","textChars":22,"textLines":1,"bbox":[72,128,1060,36]}
+{"kind":"shape","id":"sh/ji5snelo","slide":14,"bbox":[70,190,1140,420]}
+{"kind":"textbox","id":"sh/uxc3ylc7","slide":14,"text":"• 复现: 作者 Stata 脚本已跑通, 核心表和日志可追溯。\n\n• 批判: shift-share IV 的识别来源、基期差异和异质性需要被展示。\n\n• 扩展: 已生成行业集中度、基期平衡、异质性三类结果。\n\n• AI 使用: 用于检索、组织工作流、生成审查材料; 结果均通过 Stata log 和本地文件验证。","textPreview":"• 复现: 作者 Stata 脚本已跑通, 核心表和日志可追溯。 |  | • 批判: shift-share IV 的识别来源、基期差异和异质性需要被展示。 |  | • 扩展: 已生成行业集中度、基期平衡、异质性三类结果。 |  | • AI 使用: 用于检索、组织工作...","textChars":159,"textLines":7,"bbox":[105,225,1070,350]}
+{"kind":"textbox","id":"sh/1kre1w7m","slide":14,"text":"The China Syndrome replication and extensions | 14/14","textPreview":"The China Syndrome replication and extensions | 14/14","textChars":53,"textLines":1,"bbox":[70,675,760,22]}
+{"kind":"textbox","id":"sh/c3ylc7u5","slide":14,"text":"Sources: ADH (2013 AER); replication package; local Stata outputs","textPreview":"Sources: ADH (2013 AER); replication package; local Stata outputs","textChars":65,"textLines":1,"bbox":[840,675,370,22]}
+{"kind":"notes","id":"nt/31rwkp","slide":14,"text":""}

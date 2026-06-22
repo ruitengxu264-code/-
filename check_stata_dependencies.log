@@ -1,0 +1,63 @@
+
+  ___  ____  ____  ____  ____ (R)
+ /__    /   ____/   /   ____/
+___/   /   /___/   /   /___/   16.0   Copyright 1985-2019 StataCorp LLC
+  Statistics/Data Analysis            StataCorp
+                                      4905 Lakeway Drive
+     Special Edition                  College Station, Texas 77845 USA
+                                      800-STATA-PC        http://www.stata.com
+                                      979-696-4600        stata@stata.com
+                                      979-696-4601 (fax)
+
+50-user Stata network perpetual license:
+       Serial number:  401606225578
+         Licensed to:  RUC
+                       Renmin University of China
+
+Notes:
+      1.  Stata is running in batch mode.
+      2.  Unicode is supported; see help unicode_advice.
+      3.  Maximum number of variables is set to 5000; see help set_maxvar.
+
+. do C:\Users\26566\Desktop\kejian\stata_tmp\check_stata_dependencies.do 
+
+. cap log close
+
+. set more off
+
+. log using "C:/Users/26566/Desktop/kejian/stata_tmp/stata_dependency_check.log
+> ", replace text
+(note: file C:/Users/26566/Desktop/kejian/stata_tmp/stata_dependency_check.log 
+> not found)
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:/Users/26566/Desktop/kejian/stata_tmp/stata_dependency_check.log
+  log type:  text
+ opened on:  18 Jun 2026, 17:24:19
+
+. di "Checking Stata dependencies for The China Syndrome replication"
+Checking Stata dependencies for The China Syndrome replication
+
+. which ivregress
+D:\Stata16SE Win64\Stata\ado\base\i\ivregress.ado
+*! version 1.5.0  03dec2018
+
+. which eststo
+C:\Users\26566\ado\plus\e\eststo.ado
+*! version 1.1.0  05nov2008  Ben Jann
+
+. which esttab
+C:\Users\26566\ado\plus\e\esttab.ado
+*! version 2.0.6  02jun2014  Ben Jann
+*! wrapper for estout
+
+. log close
+      name:  <unnamed>
+       log:  C:/Users/26566/Desktop/kejian/stata_tmp/stata_dependency_check.log
+  log type:  text
+ closed on:  18 Jun 2026, 17:24:20
+-------------------------------------------------------------------------------
+
+. exit
+
+end of do-file
