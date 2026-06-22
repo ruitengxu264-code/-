@@ -302,3 +302,33 @@
   - 内容按“质疑—预测—检验—判断”组织。
 - 第一次执行发现生成器换行转义错误, 已修正并从头重建。
 - 已更新研究计划、审查总表、AI披露和 `output/checks/extension_completion_audit.md`。
+
+### 23. 使用用户模板生成最终 PPT（2026-06-22）
+
+- 用户在项目根目录提交 `模板.pptx`，要求最终汇报使用该模板。
+- 使用 `@oai/artifact-tool` 导入并检查模板：18 页、16:9、人大红/白视觉体系、Microsoft YaHei 字体层级。
+- 使用 LibreOffice 稳定转换脚本将模板渲染为 PDF，再用 Poppler 渲染 18 页 PNG，逐页检查全部源版式。
+- 新增可复现构建脚本：
+  - `code/presentation/build_user_template_deck.mjs`
+- 最终选择 16 页叙事结构：
+  - 核心质疑与三条可证伪预测
+  - 数据和 shift-share IV
+  - 核心复现与方法审计
+  - 行业集中度、前趋势/placebo、调整渠道
+  - 自我修正、政策含义与 AI 审计
+- 第一轮构建发现两项问题：
+  - 幻灯片按源页顺序排列，未按叙事映射排列；将 `setIndex()` 改为 `moveTo()` 后修正。
+  - 两个复制的原生图表共享同一 chart reference，第二次改数会覆盖第一次；最终只使用一次原生图表页，核心复现改用四象限版式。
+- 第二轮逐页渲染发现源页 14-16 的复杂圆环/箭头在 artifact-tool 导出后丢失；不仿制缺失图形，改用已验证能完整导出的源页 4、6、7。
+- 高分辨率检查发现两处文字重叠：
+  - `非制造业就业` 改为 `非制造业`。
+  - `新的经济含义` 改为 `政策含义`。
+- 最终输出：
+  - `output/slides/china_syndrome_presentation_final.pptx`
+  - 16 页，约 6.59 MB。
+- 最终验证：
+  - `validate_template_plan.mjs`: pass，0 issues。
+  - `check_template_fidelity.mjs`: pass，0 issues。
+  - artifact-tool layout JSON: 16/16 生成，无 overlap/overflow/clip warning。
+  - PowerPoint XML: 无空的继承占位符。
+  - LibreOffice PDF 转换成功；16 页 PNG 全部人工检查，无剩余文字重叠或裁切。

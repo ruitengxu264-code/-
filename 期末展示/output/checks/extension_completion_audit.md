@@ -1,6 +1,6 @@
 # 拓展研究完成审计
 
-更新日期: 2026-06-20
+更新日期: 2026-06-22
 
 ## H1 行业识别来源集中
 
@@ -49,5 +49,6 @@
 
 - `notebooks/05_results_explanation.ipynb`: 已重写并执行，28个单元、9个代码输出。
 - `review_master_table.md/.csv`: 已更新。
-- `logs/worklog.md`: 待本轮结束时追加完整命令与纠错记录。
-- PPT: 尚未将新主线写回现有草稿，因此整个项目尚未完成。
+- `logs/worklog.md`: 已追加模板迁移、兼容性问题、修正与 QA 记录。
+- `output/slides/china_syndrome_presentation_final.pptx`: 已使用用户模板生成 16 页最终汇报。
+- PPT QA: 模板映射验证、template fidelity、16 页 layout JSON、逐页 PDF/PNG 渲染和空占位符 XML 检查均通过。

@@ -106,11 +106,12 @@
 - `notebooks/04_extensions.ipynb`
 - `notebooks/05_results_explanation.ipynb`
 - `output/slides/china_syndrome_presentation_draft.pptx`
+- `output/slides/china_syndrome_presentation_final.pptx`
 - `output/slides/china_syndrome_slide_outline.md`
 
 ## 4. 后续工作计划
 
-### 阶段 A: 精核原文核心结果
+### 阶段 A: 精核原文核心结果（已完成）
 
 目标: 把 PPT 中要展示的核心复现结果与原文表格逐项对齐。
 
@@ -141,7 +142,7 @@
 - 每个扩展都有一句明确结论。
 - 每个扩展都说明它能检查什么、不能证明什么。
 
-### 阶段 C: PPT 定稿
+### 阶段 C: PPT 定稿（已完成内容与版式）
 
 目标: 形成 15-20 分钟可上台讲的版本。
 
@@ -149,17 +150,17 @@
 
 - 精简每页文字。
 - 把核心结果页改成更清晰的表格或图。
-- 加入讲稿提示。
+- 讲稿提示留作用户确认后的下一项交付。
 - 检查每页只回答一个问题。
 - 最后一页保留 AI 工作流披露。
 
 成功标准:
 
-- PPT 约 14 页。
+- PPT 16 页，使用用户提交的 `模板.pptx`。
 - 讲述顺序清楚。
 - 复现、批判、扩展三部分比例合理。
 
-### 阶段 D: 最终审查
+### 阶段 D: 最终审查（已完成）
 
 目标: 确保所有结论可追溯。
 
@@ -179,6 +180,8 @@
 
 详见 `review_master_table.md` 中状态为 `Needs user decision` 的条目。当前最重要的是:
 
-1. 是否投入额外时间从外部底层 CBP 数据重建 `CZ × industry` shares；默认不做, 因为公开复现包并未提供必要文件。
-2. PPT 正文是否采用“pre-period + DML-IV + 调整渠道”为三张主扩展页；推荐采用。
-3. 是否需要逐页中文讲稿；推荐在 PPT 内容定稿后生成。
+1. 封面和结束页要填写的汇报人姓名。
+2. 是否需要 16 页逐页中文讲稿；推荐生成。
+3. 是否接受当前 16 页结构；若必须压缩到 14 页，可合并数据/流程页与复现/审计页。
+4. 是否需要填好姓名后同时导出 PDF。
+5. 是否投入额外时间重建 `CZ × industry` shares；默认不做。

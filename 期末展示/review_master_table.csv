@@ -7,17 +7,17 @@ T05,代码,复制作者原始 Stata 脚本,Verified,code/original_stata/,无
 T06,环境,检查 Stata 依赖,Verified,output/checks/stata_dependency_check.log,无
 T07,复现,运行作者核心复现脚本,Verified,"output/checks/czone_analysis_ipw_final.log; output/tables/tab_*.scsv",无
 T08,复现,运行 pre-period 脚本,Verified,"output/checks/czone_analysis_preperiod.log; output/tables/tab_ipw_mfg_byperiod.scsv",无
-T09,扩展,Shift-share 行业集中度诊断,Verified,output/tables/extension_shift_share_industry_concentration.csv,是否作为 PPT 重点页保留
-T10,扩展,高低暴露地区基期平衡,Verified,output/tables/extension_baseline_balance.csv,是否作为 PPT 重点页保留
-T11,扩展,基期特征异质性 2SLS,Verified,output/tables/extension_heterogeneity.csv,是否作为 PPT 重点页保留
+T09,扩展,Shift-share 行业集中度诊断,Verified,output/tables/extension_shift_share_industry_concentration.csv,已作为PPT第12页保留
+T10,扩展,高低暴露地区基期平衡,Verified,output/tables/extension_baseline_balance.csv,已由正式pretrend检验取代不进主PPT
+T11,扩展,基期特征异质性2SLS,Verified,output/tables/extension_heterogeneity.csv,简单分组结论已撤回不进主PPT
 T12,Notebook,研究前思考 memo,Verified,notebooks/01_research_memo.ipynb,观点是否符合你的表达
 T13,Notebook,数据包审计 notebook,Verified,notebooks/02_data_inventory.ipynb,无
-T14,Notebook,复现审计 notebook,Verified,notebooks/03_replication_audit.ipynb,核心复现表选择
-T15,Notebook,扩展审查 notebook,Verified,notebooks/04_extensions.ipynb,扩展解释是否需要更保守
-T16,PPT,生成 14 页 PPT 草稿,Verified,output/slides/china_syndrome_presentation_draft.pptx,是否按此结构继续定稿
-T17,PPT,PPT 大纲,Done,output/slides/china_syndrome_slide_outline.md,是否调整页数或顺序
+T14,Notebook,复现审计 notebook,Verified,notebooks/03_replication_audit.ipynb,无
+T15,Notebook,扩展审查 notebook,Verified,notebooks/04_extensions.ipynb,无
+T16,PPT,旧版14页PPT草稿（已被最终版替代）,Verified,output/slides/china_syndrome_presentation_draft.pptx,无
+T17,PPT,最终16页PPT大纲,Verified,output/slides/china_syndrome_slide_outline.md,是否接受16页结构
 T18,日志,记录操作日志,In progress,logs/worklog.md,后续每次操作继续追加
-T19,AI 披露,记录 AI 使用与验证,In progress,ai_disclosure/ai_workflow_appendix.md,是否需要更口语化/更正式
+T19,AI 披露,记录AI使用纠错与验证,Verified,ai_disclosure/ai_workflow_appendix.md,无
 T20,研究设计,确定地区既有脆弱性核心质疑,Verified,docs/superpowers/specs/2026-06-20-china-syndrome-extension-design.md,无
 T21,可行性,检查DML-IV命令和调整渠道变量,Verified,"code/analysis/00_extension_feasibility.do; output/checks/extension_feasibility.log",无
 T22,扩展,精确Rotemberg权重与行业leave-one-out,Limited by data,作者包缺少CZ×industry初始shares,是否另行重建CBP底层数据
@@ -26,4 +26,6 @@ T24,扩展,DML-IV高维稳健性,Verified,output/tables/extension_dml_iv.csv,Sta
 T25,扩展,正式交互项2SLS异质性,Verified,output/tables/extension_formal_heterogeneity.csv,无
 T26,扩展,地方劳动力市场调整渠道,Verified,output/tables/extension_adjustment_channels.csv,无
 T27,扩展,预先规定规格曲线,Verified,output/tables/extension_specification_curve.csv,无
-T28,汇总,质疑驱动结果notebook与PPT,In progress,"notebooks/05_results_explanation.ipynb; output/slides/",PPT待更新
+T28,汇总,质疑驱动结果notebook与PPT,Verified,"notebooks/05_results_explanation.ipynb; output/slides/china_syndrome_presentation_final.pptx",无
+T29,PPT,使用用户模板生成16页最终汇报,Verified,output/slides/china_syndrome_presentation_final.pptx,仅需填写汇报人姓名
+T30,PPT QA,模板映射版式占位符图表和逐页渲染审查,Verified,code/presentation/build_user_template_deck.mjs,无

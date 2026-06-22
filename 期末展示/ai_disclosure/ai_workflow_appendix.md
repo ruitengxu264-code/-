@@ -81,6 +81,18 @@
 - 规格曲线预先固定18个时期×控制×权重组合, 全部规格进入结果文件。
 - `05_results_explanation.ipynb` 的9个代码单元均已执行并保存输出。
 
+## 6. 最终 PPT 的 AI 与工具审计（2026-06-22）
+
+- 用户提供 `模板.pptx` 后，AI 没有按旧草稿继续美化，而是重新审查 18 页模板并建立 16 页 source-slide 映射。
+- PPT 编辑由 `@oai/artifact-tool` 完成；新增可复现脚本 `code/presentation/build_user_template_deck.mjs`。
+- AI 生成的第一版存在两个被拒绝/修正的问题：
+  - 页面顺序按模板源页而非研究叙事排列。
+  - 重复使用同一原生图表页导致 chart reference 共享、数据被覆盖。
+- 模板源页 14-16 的复杂图形无法被 artifact-tool 忠实导出。处理方式不是重画相似图形，而是弃用这些版式，改用模板中能够完整保留的源页。
+- 视觉检查发现 `非制造业就业` 和 `新的经济含义` 两处标题换行压正文，分别改为 `非制造业` 和 `政策含义`；没有通过缩小字体掩盖问题。
+- 最终 PPT 的内容数字均来自已验证 CSV 和已执行 notebook，不由 AI 自行估算。
+- 最终验证包括：模板映射、template fidelity、16 页 layout JSON、LibreOffice/PDF/PNG 逐页渲染和 PowerPoint XML 空占位符检查。
+
 后续论文确定后的验证方式:
 
 - 对 replication package 记录来源、下载日期和文件结构。

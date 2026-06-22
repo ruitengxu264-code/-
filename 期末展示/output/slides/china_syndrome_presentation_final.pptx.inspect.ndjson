@@ -1,0 +1,320 @@
+{"kind":"deck","id":"pr/c4trj3","name":"Deck"}
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"","type":"master","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"body","type":"body","textPreview":"单击此处编辑母版文本样式 | 二级 | 三级 | 四级 | 五级"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"标题幻灯片"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout2.xml","name":"标题和内容"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout3.xml","name":"节标题","type":"secHead","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"body","type":"body","textPreview":"单击此处编辑母版文本样式"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout4.xml","name":"两栏内容","type":"twoObj","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"2","textPreview":"单击此处编辑母版文本样式 | 二级 | 三级 | 四级 | 五级"},{"name":"3","textPreview":"单击此处编辑母版文本样式 | 二级 | 三级 | 四级 | 五级"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout5.xml","name":"比较","type":"twoTxTwoObj","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"body","type":"body","textPreview":"单击此处编辑母版文本样式"},{"name":"3","textPreview":"单击此处编辑母版文本样式 | 二级 | 三级 | 四级 | 五级"},{"name":"body","type":"body","textPreview":"单击此处编辑母版文本样式"},{"name":"5","textPreview":"单击此处编辑母版文本样式 | 二级 | 三级 | 四级 | 五级"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout6.xml","name":"仅标题","type":"titleOnly","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout7.xml","name":"空白","type":"blank","placeholders":[{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout8.xml","name":"内容与标题","type":"objTx","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"2","textPreview":"单击此处编辑母版文本样式 | 二级 | 三级 | 四级 | 五级"},{"name":"body","type":"body","textPreview":"单击此处编辑母版文本样式"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout9.xml","name":"图片与标题","type":"picTx","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"picture","type":"picture"},{"name":"body","type":"body","textPreview":"单击此处编辑母版文本样式"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout10.xml","name":"标题和竖排文字","type":"vertTx","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"body","type":"body","textPreview":"单击此处编辑母版文本样式 | 二级 | 三级 | 四级 | 五级"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout11.xml","name":"竖排标题与文本","type":"vertTitleAndTx","placeholders":[{"name":"title","type":"title","textPreview":"单击此处编辑母版标题样式"},{"name":"body","type":"body","textPreview":"单击此处编辑母版文本样式 | 二级 | 三级 | 四级 | 五级"},{"name":"dateTime","type":"dateTime"},{"name":"footer","type":"footer"},{"name":"slideNumber","type":"slideNumber"}]}
+{"kind":"slide","id":"sl/2fybul","slide":1,"title":"中国冲击：复现与扩展","textShapes":3}
+{"kind":"shape","id":"sh/8nqxs72x","slide":1,"name":"矩形 29","bbox":[-0.2,368.6,1280.2,263.47]}
+{"kind":"textbox","id":"sh/87ed8bat","slide":1,"name":"文本框 8","text":"中国冲击：复现与扩展","textPreview":"中国冲击：复现与扩展","textChars":10,"textLines":1,"bbox":[84.53,474.67,479.2,150.4]}
+{"kind":"shape","id":"sh/qh0fepkz","slide":1,"name":"直接连接符 31","bbox":[785.93,445.4,0,109.93]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":1,"name":"文本框 8","text":"汇报人：________","textPreview":"汇报人：________","textChars":12,"textLines":1,"bbox":[827.2,459.33,340.93,38.67]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":1,"name":"文本框 8","text":"2026-06-22","textPreview":"2026-06-22","textChars":10,"textLines":1,"bbox":[827.2,498,340.93,38.67]}
+{"kind":"shape","id":"sh/q5o7qpg3","slide":1,"name":"任意多边形 35","bbox":[-0.2,644.33,1133.67,25.6]}
+{"kind":"image","id":"im/4vmtwra5","slide":1,"name":"图片 9","bbox":[0,-1.33,1279.93,752.73]}
+{"kind":"image","id":"im/b2hwfyxo","slide":1,"name":"图片 6","bbox":[93.07,422.8,176.8,42.4]}
+{"kind":"notes","id":"nt/2fybul","slide":1,"text":""}
+{"kind":"slide","id":"sl/jj00qa","slide":2,"title":"01","textShapes":3}
+{"kind":"shape","id":"sh/oza1gvy9","slide":2,"name":"矩形 4","bbox":[0,0,564.33,719.87]}
+{"kind":"textbox","id":"sh/nih4byhg","slide":2,"name":"Text Placeholder 3","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[195.97,162.8,172.33,164.83]}
+{"kind":"textbox","id":"sh/g3ex0nux","slide":2,"name":"文本框 58","text":"研究问题与原文","textPreview":"研究问题与原文","textChars":7,"textLines":1,"bbox":[115.6,366.82,333.22,61.27]}
+{"kind":"textbox","id":"sh/5o7qpg3e","slide":2,"name":"文本框 59","text":"QUESTION & DESIGN","textPreview":"QUESTION & DESIGN","textChars":17,"textLines":1,"bbox":[151.59,339,261.23,42.01]}
+{"kind":"shape","id":"sh/zed8v6ps","slide":2,"name":"直接连接符 5","bbox":[282.2,574,0,145.87]}
+{"kind":"shape","id":"sh/6xkf6dcb","slide":2,"name":"椭圆 6","bbox":[274.73,559.2,14.8,14.8]}
+{"kind":"image","id":"im/dcbulwva","slide":2,"name":"图片 14","bbox":[27.13,-730.34,206.61,49.5]}
+{"kind":"image","id":"im/kre1w7mp","slide":2,"name":"图片 2","bbox":[224,126.6,1056,466.8]}
+{"kind":"notes","id":"nt/jj00qa","slide":2,"text":""}
+{"kind":"slide","id":"sl/wvuejj","slide":3,"title":"从质疑出发：三条可证伪预测","textShapes":9}
+{"kind":"shape","id":"sh/g3ex0nux","slide":3,"name":"矩形 1","bbox":[-4.2,0,1288.33,285.87]}
+{"kind":"textbox","id":"sh/r65wjudg","slide":3,"name":"文本框 58","text":"从质疑出发：三条可证伪预测","textPreview":"从质疑出发：三条可证伪预测","textChars":13,"textLines":1,"bbox":[72.46,39.29,333.22,99.2]}
+{"kind":"shape","id":"sh/5o7qpg3e","slide":3,"name":"矩形 2","bbox":[81.93,157.07,1140.67,480.93]}
+{"kind":"shape","id":"sh/gr2p8nqx","slide":3,"name":"矩形 5","bbox":[81.93,379.87,1140.67,258.13]}
+{"kind":"textbox","id":"sh/rytsvu9k","slide":3,"name":"文本框 8","text":"若混入长期衰退，future exposure 应预测处理前负趋势。","textPreview":"若混入长期衰退，future exposure 应预测处理前负趋势。","textChars":34,"textLines":1,"bbox":[793.87,274.93,385.33,49.93]}
+{"kind":"textbox","id":"sh/bi9s36hc","slide":3,"name":"文本框 9","text":"预测 1","textPreview":"预测 1","textChars":4,"textLines":1,"bbox":[793.87,238.87,143.96,35.4]}
+{"kind":"textbox","id":"sh/gr2p8nqx","slide":3,"name":"文本框 128","text":"若冲击留在当地，就业下降应转为非就业、收入损失与财政缓冲。","textPreview":"若冲击留在当地，就业下降应转为非就业、收入损失与财政缓冲。","textChars":29,"textLines":1,"bbox":[796.27,482.53,385.33,49.93]}
+{"kind":"textbox","id":"sh/a5gbq1or","slide":3,"name":"文本框 129","text":"预测 3","textPreview":"预测 3","textChars":4,"textLines":1,"bbox":[796.27,446.47,143.96,35.4]}
+{"kind":"shape","id":"sh/9knih4by","slide":3,"name":"Oval 5","bbox":[690.2,242.6,69.87,69.93]}
+{"kind":"shape","id":"sh/ra5gbq1o","slide":3,"name":"Freeform 13","bbox":[712.73,263.67,24.8,27.73]}
+{"kind":"shape","id":"sh/9s36hcrm","slide":3,"name":"Oval 5","bbox":[694.73,450.6,69.87,69.93]}
+{"kind":"shape","id":"sh/2p8nqxs7","slide":3,"name":"Freeform 14","bbox":[715.27,470.33,28.8,30.47]}
+{"kind":"shape","id":"sh/6tovahoz","slide":3,"name":"Oval 5","bbox":[146.8,450.6,69.87,69.93]}
+{"kind":"textbox","id":"sh/ih4byhgn","slide":3,"name":"文本框 90","text":"初始产业结构既决定暴露，也可能决定原有衰退与调整能力。","textPreview":"初始产业结构既决定暴露，也可能决定原有衰退与调整能力。","textChars":27,"textLines":1,"bbox":[250.67,274.93,385.33,49.93]}
+{"kind":"textbox","id":"sh/p8nqxs72","slide":3,"name":"文本框 91","text":"核心质疑","textPreview":"核心质疑","textChars":4,"textLines":1,"bbox":[250.67,238.87,143.96,35.4]}
+{"kind":"textbox","id":"sh/hk3q5o7q","slide":3,"name":"文本框 26","text":"若控制不足，高维控制或正式交互项会明显改变估计。","textPreview":"若控制不足，高维控制或正式交互项会明显改变估计。","textChars":24,"textLines":1,"bbox":[253.07,482.53,385.33,49.93]}
+{"kind":"textbox","id":"sh/al87ed8b","slide":3,"name":"文本框 27","text":"预测 2","textPreview":"预测 2","textChars":4,"textLines":1,"bbox":[253.07,446.47,143.96,35.4]}
+{"kind":"shape","id":"sh/ovahoza1","slide":3,"name":"直接连接符 149","bbox":[140.4,379.87,1031.4,0]}
+{"kind":"image","id":"im/kjm1cfa9","slide":3,"name":"图片 6","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"notes","id":"nt/wvuejj","slide":3,"text":""}
+{"kind":"slide","id":"sl/svrtpv","slide":4,"title":"原文研究对象与数据","textShapes":13}
+{"kind":"shape","id":"sh/ixczed8v","slide":4,"name":"矩形 1","bbox":[-10.2,-10.87,1303.33,744.13]}
+{"kind":"textbox","id":"sh/p0bi9s36","slide":4,"name":"文本框 58","text":"原文研究对象与数据","textPreview":"原文研究对象与数据","textChars":9,"textLines":1,"bbox":[468.52,87.89,333.22,99.2]}
+{"kind":"shape","id":"sh/i9s36hcr","slide":4,"name":"圆角矩形 5","bbox":[86.93,202.6,345.53,197.67]}
+{"kind":"shape","id":"sh/0je9cvix","slide":4,"name":"圆角矩形 7","bbox":[463.07,202.6,345.53,197.67]}
+{"kind":"shape","id":"sh/t47y1kre","slide":4,"name":"圆角矩形 8","bbox":[839.2,202.6,345.53,197.67]}
+{"kind":"shape","id":"sh/b6xkf6dc","slide":4,"name":"圆角矩形 48","bbox":[86.93,431,345.53,197.67]}
+{"kind":"shape","id":"sh/hwfyxobm","slide":4,"name":"圆角矩形 49","bbox":[463.07,431,345.53,197.67]}
+{"kind":"shape","id":"sh/obm58z25","slide":4,"name":"圆角矩形 50","bbox":[839.2,431,345.53,197.67]}
+{"kind":"textbox","id":"sh/zqtcj6to","slide":4,"name":"文本框 51","text":"研究单位","textPreview":"研究单位","textChars":4,"textLines":1,"bbox":[157.39,235.85,204.59,35.4]}
+{"kind":"textbox","id":"sh/65wjudg7","slide":4,"name":"矩形 52","text":"722 个 commuting zones","textPreview":"722 个 commuting zones","textChars":21,"textLines":1,"bbox":[114.13,280,280.67,75]}
+{"kind":"textbox","id":"sh/hk3q5o7q","slide":4,"name":"文本框 53","text":"时期","textPreview":"时期","textChars":2,"textLines":1,"bbox":[538.06,235.18,204.59,35.4]}
+{"kind":"textbox","id":"sh/oza1gvy9","slide":4,"name":"矩形 54","text":"1990-2007；处理前回看 1970-1990","textPreview":"1990-2007；处理前回看 1970-1990","textChars":25,"textLines":1,"bbox":[494.8,279.33,280.67,75]}
+{"kind":"textbox","id":"sh/zed8v6ps","slide":4,"name":"文本框 55","text":"处理","textPreview":"处理","textChars":2,"textLines":1,"bbox":[915.06,235.85,204.59,35.4]}
+{"kind":"textbox","id":"sh/6xkf6dcb","slide":4,"name":"矩形 56","text":"美国 CZ 的中国进口暴露","textPreview":"美国 CZ 的中国进口暴露","textChars":13,"textLines":1,"bbox":[871.8,280,280.67,75]}
+{"kind":"textbox","id":"sh/hcrmhk3q","slide":4,"name":"文本框 57","text":"工具变量","textPreview":"工具变量","textChars":4,"textLines":1,"bbox":[157.39,467.25,204.59,35.4]}
+{"kind":"textbox","id":"sh/orytsvu9","slide":4,"name":"矩形 58","text":"其他高收入国家的中国进口增长","textPreview":"其他高收入国家的中国进口增长","textChars":14,"textLines":1,"bbox":[114.13,511.4,280.67,75]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":4,"name":"文本框 59","text":"核心结果","textPreview":"核心结果","textChars":4,"textLines":1,"bbox":[538.06,466.58,204.59,35.4]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":4,"name":"矩形 60","text":"就业、失业、NILF 与工资","textPreview":"就业、失业、NILF 与工资","textChars":14,"textLines":1,"bbox":[494.8,510.73,280.67,75]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":4,"name":"文本框 61","text":"复现包","textPreview":"复现包","textChars":3,"textLines":1,"bbox":[915.06,467.25,204.59,35.4]}
+{"kind":"textbox","id":"sh/vahoza1g","slide":4,"name":"矩形 62","text":"openICPSR + 作者 Stata 代码","textPreview":"openICPSR + 作者 Stata 代码","textChars":23,"textLines":1,"bbox":[871.8,511.4,280.67,75]}
+{"kind":"image","id":"im/byhgn29g","slide":4,"name":"图片 2","bbox":[-4.13,-0.27,1288.33,726.27]}
+{"kind":"image","id":"im/idonyd0z","slide":4,"name":"图片 3","bbox":[-10.2,-0.33,1291.67,726.33]}
+{"kind":"image","id":"im/t47y1kre","slide":4,"name":"图片 6","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"notes","id":"nt/svrtpv","slide":4,"text":""}
+{"kind":"slide","id":"sl/slc03t","slide":5,"title":"读论文","textShapes":13}
+{"kind":"textbox","id":"sh/gvy90je9","slide":5,"name":"矩形 106","text":"读论文","textPreview":"读论文","textChars":3,"textLines":1,"bbox":[150.03,350.22,163,41.73]}
+{"kind":"textbox","id":"sh/ra5gbq1o","slide":5,"name":"矩形 47","text":"明确平均 2SLS 回答什么","textPreview":"明确平均 2SLS 回答什么","textChars":14,"textLines":1,"bbox":[128.03,396.99,207,48.2]}
+{"kind":"shape","id":"sh/gfmlkjm1","slide":5,"name":"矩形 16","bbox":[-4.2,0,1288.33,133.27]}
+{"kind":"shape","id":"sh/r65wjudg","slide":5,"name":"矩形 17","bbox":[983.93,0,300.2,133.27]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":5,"name":"文本框 58","text":"从原文到自己的检验","textPreview":"从原文到自己的检验","textChars":9,"textLines":1,"bbox":[72.46,39.22,333.22,99.2]}
+{"kind":"shape","id":"sh/dg7adsji","slide":5,"name":"直接连接符 22","bbox":[231.53,477.53,0,131]}
+{"kind":"shape","id":"sh/6hcrmhk3","slide":5,"name":"椭圆 23","bbox":[225.47,469.2,12.13,12.13]}
+{"kind":"shape","id":"sh/z25kb6xk","slide":5,"name":"矩形 24","bbox":[179.6,294.87,103.87,43.4]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":5,"name":"Rectangle 32","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[199.57,298.88,61.87,35.4]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":5,"name":"矩形 106","text":"复现","textPreview":"复现","textChars":2,"textLines":1,"bbox":[408.43,274.42,163,41.73]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":5,"name":"矩形 47","text":"锁定权重、控制和聚类口径","textPreview":"锁定权重、控制和聚类口径","textChars":12,"textLines":1,"bbox":[386.43,321.19,207,48.2]}
+{"kind":"shape","id":"sh/vy90je9c","slide":5,"name":"直接连接符 28","bbox":[489.93,401.73,0,189.53]}
+{"kind":"shape","id":"sh/lwval87e","slide":5,"name":"椭圆 29","bbox":[483.87,393.4,12.13,12.13]}
+{"kind":"shape","id":"sh/wb2hwfyx","slide":5,"name":"矩形 30","bbox":[438,219.07,103.87,43.4]}
+{"kind":"textbox","id":"sh/3q5o7qpg","slide":5,"name":"Rectangle 32","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[457.97,223.08,61.87,35.4]}
+{"kind":"textbox","id":"sh/e9cvixcz","slide":5,"name":"矩形 106","text":"质疑","textPreview":"质疑","textChars":2,"textLines":1,"bbox":[662.57,374.22,163,41.73]}
+{"kind":"textbox","id":"sh/loj2t83i","slide":5,"name":"矩形 47","text":"把直觉写成可证伪预测","textPreview":"把直觉写成可证伪预测","textChars":10,"textLines":1,"bbox":[640.57,420.99,207,48.2]}
+{"kind":"shape","id":"sh/w3m94fu1","slide":5,"name":"直接连接符 34","bbox":[744.07,501.53,0,189.53]}
+{"kind":"shape","id":"sh/3itgfmlk","slide":5,"name":"椭圆 35","bbox":[738,493.2,12.13,12.13]}
+{"kind":"shape","id":"sh/ex0nuxc3","slide":5,"name":"矩形 36","bbox":[692.13,318.87,103.87,43.4]}
+{"kind":"textbox","id":"sh/lkjm1cfa","slide":5,"name":"Rectangle 32","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[712.1,322.88,61.87,35.4]}
+{"kind":"textbox","id":"sh/szqtcj6t","slide":5,"name":"矩形 106","text":"扩展","textPreview":"扩展","textChars":2,"textLines":1,"bbox":[929.17,274.42,163,41.73]}
+{"kind":"textbox","id":"sh/0nuxc3yl","slide":5,"name":"矩形 47","text":"用 placebo、DML、交互项和机制检验","textPreview":"用 placebo、DML、交互项和机制检验","textChars":22,"textLines":1,"bbox":[907.17,321.19,207,67.2]}
+{"kind":"shape","id":"sh/p8nqxs72","slide":5,"name":"直接连接符 40","bbox":[1010.67,401.73,0,189.53]}
+{"kind":"shape","id":"sh/ih4byhgn","slide":5,"name":"椭圆 41","bbox":[1004.6,393.4,12.13,12.13]}
+{"kind":"shape","id":"sh/72x4nap4","slide":5,"name":"矩形 42","bbox":[958.73,219.07,103.87,43.4]}
+{"kind":"textbox","id":"sh/0z61032l","slide":5,"name":"Rectangle 32","text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[978.7,223.08,61.87,35.4]}
+{"kind":"image","id":"im/hoza1gvy","slide":5,"name":"图片 18","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"image","id":"im/a5gbq1or","slide":5,"name":"图片 21","bbox":[0,520,1284.2,200.2]}
+{"kind":"notes","id":"nt/slc03t","slide":5,"text":""}
+{"kind":"slide","id":"sl/4nm789","slide":6,"title":"外部行业冲击","textShapes":10}
+{"kind":"shape","id":"sh/a9w3m94f","slide":6,"name":"等腰三角形 2","bbox":[656.07,248.53,220.13,254.73]}
+{"kind":"textbox","id":"sh/zupwb2hw","slide":6,"name":"TextBox 9","text":"外部行业冲击","textPreview":"外部行业冲击","textChars":6,"textLines":1,"bbox":[689.47,345.4,133.4,76.53]}
+{"kind":"shape","id":"sh/h0fepkzu","slide":6,"name":"等腰三角形 2","bbox":[449.4,213.87,220.2,254.87]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":6,"name":"TextBox 13","text":"初始行业份额","textPreview":"初始行业份额","textChars":6,"textLines":1,"bbox":[514.93,309.2,133.4,76.53]}
+{"kind":"shape","id":"sh/0rqd4vmt","slide":6,"name":"矩形: 圆角 76","bbox":[99.3,237.4,337.39,145.38]}
+{"kind":"textbox","id":"sh/bi9s36hc","slide":6,"name":"矩形 106","text":"相关性","textPreview":"相关性","textChars":3,"textLines":1,"bbox":[175.18,236.63,239.84,45.33]}
+{"kind":"textbox","id":"sh/ixczed8v","slide":6,"name":"矩形 47","text":"产业结构将外部中国供给冲击映射到本地暴露。","textPreview":"产业结构将外部中国供给冲击映射到本地暴露。","textChars":21,"textLines":1,"bbox":[110.44,280.8,304.59,63.36]}
+{"kind":"shape","id":"sh/25kb6xkf","slide":6,"name":"矩形: 圆角 83","bbox":[110.01,505.92,337.39,145.38]}
+{"kind":"textbox","id":"sh/3m94fu18","slide":6,"name":"矩形 106","text":"排除限制","textPreview":"排除限制","textChars":4,"textLines":1,"bbox":[207.56,505.15,239.84,45.33]}
+{"kind":"textbox","id":"sh/a5gbq1or","slide":6,"name":"矩形 47","text":"初始产业结构不能通过其他趋势直接影响结果。","textPreview":"初始产业结构不能通过其他趋势直接影响结果。","textChars":21,"textLines":1,"bbox":[142.81,549.32,304.59,63.36]}
+{"kind":"shape","id":"sh/h4byhgn2","slide":6,"name":"矩形: 圆角 103","bbox":[917.66,294.67,337.39,145.38]}
+{"kind":"textbox","id":"sh/sji5snel","slide":6,"name":"矩形 106","text":"我的关注","textPreview":"我的关注","textChars":4,"textLines":1,"bbox":[917.66,293.89,239.84,45.33]}
+{"kind":"textbox","id":"sh/3ylc7u54","slide":6,"name":"矩形 47","text":"识别是否集中？处理前趋势是否为零？平均效应是否掩盖调整差异？","textPreview":"识别是否集中？处理前趋势是否为零？平均效应是否掩盖调整差异？","textChars":30,"textLines":1,"bbox":[917.66,338.06,304.59,152.8]}
+{"kind":"shape","id":"sh/adsji5sn","slide":6,"name":"等腰三角形 2","bbox":[513.87,413.73,220.2,254.73]}
+{"kind":"textbox","id":"sh/hgn29gr2","slide":6,"name":"TextBox 11","text":"预测暴露","textPreview":"预测暴露","textChars":4,"textLines":1,"bbox":[545.47,490.87,133.4,76.53]}
+{"kind":"shape","id":"sh/2lszqtcj","slide":6,"name":"矩形 16","bbox":[-4.2,0,1288.33,133.27]}
+{"kind":"shape","id":"sh/dcbulwva","slide":6,"name":"矩形 17","bbox":[983.93,0,300.2,133.27]}
+{"kind":"textbox","id":"sh/kzupwb2h","slide":6,"name":"文本框 58","text":"识别策略：shift-share IV","textPreview":"识别策略：shift-share IV","textChars":19,"textLines":1,"bbox":[72.46,39.22,333.22,99.2]}
+{"kind":"image","id":"im/hwfyxobm","slide":6,"name":"图片 18","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"notes","id":"nt/4nm789","slide":6,"text":""}
+{"kind":"slide","id":"sl/dx7hcf","slide":7,"title":"02","textShapes":3}
+{"kind":"shape","id":"sh/svu9knih","slide":7,"name":"矩形 4","bbox":[0,0,564.33,719.87]}
+{"kind":"textbox","id":"sh/hgn29gr2","slide":7,"name":"Text Placeholder 3","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[195.97,162.8,172.33,164.83]}
+{"kind":"textbox","id":"sh/ap4r65wj","slide":7,"name":"文本框 59","text":"REPLICATION & AUDIT","textPreview":"REPLICATION & AUDIT","textChars":19,"textLines":1,"bbox":[151.59,339,261.23,42.01]}
+{"kind":"shape","id":"sh/h4byhgn2","slide":7,"name":"直接连接符 7","bbox":[282.2,574,0,145.87]}
+{"kind":"shape","id":"sh/qh0fepkz","slide":7,"name":"椭圆 9","bbox":[274.73,559.2,14.8,14.8]}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":7,"name":"文本框 58","text":"复现与方法审计","textPreview":"复现与方法审计","textChars":7,"textLines":1,"bbox":[115.6,366.82,333.22,61.27]}
+{"kind":"image","id":"im/a1gvy90j","slide":7,"name":"图片 13","bbox":[496.4,127.33,783.6,466.07]}
+{"kind":"notes","id":"nt/dx7hcf","slide":7,"text":""}
+{"kind":"slide","id":"sl/yjebo6","slide":8,"title":"核心结果：作者 2SLS 可以复现","textShapes":9}
+{"kind":"shape","id":"sh/6dcbulwv","slide":8,"name":"矩形 1","bbox":[-4.2,0,1288.33,285.87]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":8,"name":"文本框 58","text":"核心结果：作者 2SLS 可以复现","textPreview":"核心结果：作者 2SLS 可以复现","textChars":17,"textLines":1,"bbox":[72.46,39.29,333.22,99.2]}
+{"kind":"shape","id":"sh/vy90je9c","slide":8,"name":"矩形 2","bbox":[81.93,157.07,1140.67,480.93]}
+{"kind":"shape","id":"sh/61032lsz","slide":8,"name":"矩形 5","bbox":[81.93,379.87,1140.67,258.13]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":8,"name":"文本框 8","text":"+0.221（SE 0.058），部分转为失业。","textPreview":"+0.221（SE 0.058），部分转为失业。","textChars":24,"textLines":1,"bbox":[793.87,274.93,385.33,49.93]}
+{"kind":"textbox","id":"sh/1032lszq","slide":8,"name":"文本框 9","text":"失业","textPreview":"失业","textChars":2,"textLines":1,"bbox":[793.87,238.87,143.96,35.4]}
+{"kind":"textbox","id":"sh/epkzupwb","slide":8,"name":"文本框 128","text":"作者权重、完整控制、州级聚类；Stata log 无致命错误。","textPreview":"作者权重、完整控制、州级聚类；Stata log 无致命错误。","textChars":31,"textLines":1,"bbox":[796.27,482.53,385.33,49.93]}
+{"kind":"textbox","id":"sh/orytsvu9","slide":8,"name":"文本框 129","text":"复现口径","textPreview":"复现口径","textChars":4,"textLines":1,"bbox":[796.27,446.47,143.96,35.4]}
+{"kind":"shape","id":"sh/7u54zido","slide":8,"name":"Oval 5","bbox":[690.2,242.6,69.87,69.93]}
+{"kind":"shape","id":"sh/18jqh0fe","slide":8,"name":"Freeform 13","bbox":[712.73,263.67,24.8,27.73]}
+{"kind":"shape","id":"sh/r65wjudg","slide":8,"name":"Oval 5","bbox":[694.73,450.6,69.87,69.93]}
+{"kind":"shape","id":"sh/8nqxs72x","slide":8,"name":"Freeform 14","bbox":[715.27,470.33,28.8,30.47]}
+{"kind":"shape","id":"sh/o7qpg3ex","slide":8,"name":"Oval 5","bbox":[146.8,450.6,69.87,69.93]}
+{"kind":"textbox","id":"sh/sji5snel","slide":8,"name":"文本框 90","text":"-0.596（SE 0.099），显著下降。","textPreview":"-0.596（SE 0.099），显著下降。","textChars":22,"textLines":1,"bbox":[250.67,274.93,385.33,49.93]}
+{"kind":"textbox","id":"sh/3ylc7u54","slide":8,"name":"文本框 91","text":"制造业就业","textPreview":"制造业就业","textChars":5,"textLines":1,"bbox":[250.67,238.87,143.96,35.4]}
+{"kind":"textbox","id":"sh/j6tovaho","slide":8,"name":"文本框 26","text":"+0.553（SE 0.150），更多转为 NILF。","textPreview":"+0.553（SE 0.150），更多转为 NILF。","textChars":27,"textLines":1,"bbox":[253.07,482.53,385.33,49.93]}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":8,"name":"文本框 27","text":"退出劳动力","textPreview":"退出劳动力","textChars":5,"textLines":1,"bbox":[253.07,446.47,143.96,35.4]}
+{"kind":"shape","id":"sh/ex0nuxc3","slide":8,"name":"直接连接符 149","bbox":[140.4,379.87,1031.4,0]}
+{"kind":"image","id":"im/m1cfa9w3","slide":8,"name":"图片 6","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"notes","id":"nt/yjebo6","slide":8,"text":""}
+{"kind":"slide","id":"sl/n2wvdh","slide":9,"title":"稳健性审计：方向稳定，幅度敏感","textShapes":13}
+{"kind":"shape","id":"sh/6hcrmhk3","slide":9,"name":"矩形 1","bbox":[-10.2,-10.87,1303.33,744.13]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":9,"name":"文本框 58","text":"稳健性审计：方向稳定，幅度敏感","textPreview":"稳健性审计：方向稳定，幅度敏感","textChars":15,"textLines":1,"bbox":[468.52,87.89,333.22,99.2]}
+{"kind":"shape","id":"sh/6tovahoz","slide":9,"name":"圆角矩形 5","bbox":[86.93,202.6,345.53,197.67]}
+{"kind":"shape","id":"sh/o7qpg3ex","slide":9,"name":"圆角矩形 7","bbox":[463.07,202.6,345.53,197.67]}
+{"kind":"shape","id":"sh/dsji5sne","slide":9,"name":"圆角矩形 8","bbox":[839.2,202.6,345.53,197.67]}
+{"kind":"shape","id":"sh/v6psfil0","slide":9,"name":"圆角矩形 48","bbox":[86.93,431,345.53,197.67]}
+{"kind":"shape","id":"sh/h4byhgn2","slide":9,"name":"圆角矩形 49","bbox":[463.07,431,345.53,197.67]}
+{"kind":"shape","id":"sh/sji5snel","slide":9,"name":"圆角矩形 50","bbox":[839.2,431,345.53,197.67]}
+{"kind":"textbox","id":"sh/3ylc7u54","slide":9,"name":"文本框 51","text":"作者口径","textPreview":"作者口径","textChars":4,"textLines":1,"bbox":[157.39,235.85,204.59,35.4]}
+{"kind":"textbox","id":"sh/adsji5sn","slide":9,"name":"矩形 52","text":"加权 2SLS = -0.596（SE 0.099）","textPreview":"加权 2SLS = -0.596（SE 0.099）","textChars":26,"textLines":1,"bbox":[114.13,280,280.67,75]}
+{"kind":"textbox","id":"sh/lszqtcj6","slide":9,"name":"文本框 53","text":"同样本非加权","textPreview":"同样本非加权","textChars":6,"textLines":1,"bbox":[538.06,235.18,204.59,35.4]}
+{"kind":"textbox","id":"sh/s72x4nap","slide":9,"name":"矩形 54","text":"2SLS = -0.303；估计对象改变","textPreview":"2SLS = -0.303；估计对象改变","textChars":20,"textLines":1,"bbox":[494.8,279.33,280.67,75]}
+{"kind":"textbox","id":"sh/3m94fu18","slide":9,"name":"文本框 55","text":"DML-IV","textPreview":"DML-IV","textChars":6,"textLines":1,"bbox":[915.06,235.85,204.59,35.4]}
+{"kind":"textbox","id":"sh/a5gbq1or","slide":9,"name":"矩形 56","text":"-0.304；与同口径 2SLS 接近","textPreview":"-0.304；与同口径 2SLS 接近","textChars":19,"textLines":1,"bbox":[871.8,280,280.67,75]}
+{"kind":"textbox","id":"sh/hoza1gvy","slide":9,"name":"文本框 57","text":"规格曲线","textPreview":"规格曲线","textChars":4,"textLines":1,"bbox":[157.39,467.25,204.59,35.4]}
+{"kind":"textbox","id":"sh/s36hcrmh","slide":9,"name":"矩形 58","text":"18/18 为负；范围 [-0.888, -0.087]","textPreview":"18/18 为负；范围 [-0.888, -0.087]","textChars":28,"textLines":1,"bbox":[114.13,511.4,280.67,75]}
+{"kind":"textbox","id":"sh/4zidonyd","slide":9,"name":"文本框 59","text":"正式异质性","textPreview":"正式异质性","textChars":5,"textLines":1,"bbox":[538.06,466.58,204.59,35.4]}
+{"kind":"textbox","id":"sh/xkf6dcbu","slide":9,"name":"矩形 60","text":"三个交互项均不显著","textPreview":"三个交互项均不显著","textChars":9,"textLines":1,"bbox":[494.8,510.73,280.67,75]}
+{"kind":"textbox","id":"sh/mtwra5gb","slide":9,"name":"文本框 61","text":"解释","textPreview":"解释","textChars":2,"textLines":1,"bbox":[915.06,467.25,204.59,35.4]}
+{"kind":"textbox","id":"sh/fepkzupw","slide":9,"name":"矩形 62","text":"方向稳健，幅度与政策含义敏感","textPreview":"方向稳健，幅度与政策含义敏感","textChars":14,"textLines":1,"bbox":[871.8,511.4,280.67,75]}
+{"kind":"image","id":"im/72x4nap4","slide":9,"name":"图片 2","bbox":[-4.13,-0.27,1288.33,726.27]}
+{"kind":"image","id":"im/ih4byhgn","slide":9,"name":"图片 3","bbox":[-10.2,-0.33,1291.67,726.33]}
+{"kind":"image","id":"im/p8nqxs72","slide":9,"name":"图片 6","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"notes","id":"nt/n2wvdh","slide":9,"text":""}
+{"kind":"slide","id":"sl/7e09a2","slide":10,"title":"03","textShapes":3}
+{"kind":"shape","id":"sh/idonyd0z","slide":10,"name":"矩形 4","bbox":[0,0,564.33,719.87]}
+{"kind":"textbox","id":"sh/byhgn29g","slide":10,"name":"Text Placeholder 3","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[195.97,162.8,172.33,164.83]}
+{"kind":"textbox","id":"sh/0je9cvix","slide":10,"name":"文本框 59","text":"CRITIQUE & TESTS","textPreview":"CRITIQUE & TESTS","textChars":16,"textLines":1,"bbox":[151.59,339,261.23,42.01]}
+{"kind":"shape","id":"sh/bulwval8","slide":10,"name":"直接连接符 7","bbox":[282.2,574,0,145.87]}
+{"kind":"shape","id":"sh/0fepkzup","slide":10,"name":"椭圆 9","bbox":[274.73,559.2,14.8,14.8]}
+{"kind":"textbox","id":"sh/i9s36hcr","slide":10,"name":"文本框 58","text":"质疑与拓展检验","textPreview":"质疑与拓展检验","textChars":7,"textLines":1,"bbox":[115.6,366.82,333.22,61.27]}
+{"kind":"image","id":"im/4nap4r65","slide":10,"name":"图片 15","bbox":[488.07,127.47,791.93,470.67]}
+{"kind":"image","id":"im/bq1oryts","slide":10,"name":"图片 1","bbox":[564.33,127.47,713.93,472.67]}
+{"kind":"notes","id":"nt/7e09a2","slide":10,"text":""}
+{"kind":"slide","id":"sl/ku2vzv","slide":11,"title":"三项质疑必须各有对应检验","textShapes":7}
+{"kind":"shape","id":"sh/72x4nap4","slide":11,"name":"矩形 16","bbox":[-4.2,0,1288.33,133.27]}
+{"kind":"shape","id":"sh/wjudg7ad","slide":11,"name":"矩形 17","bbox":[983.93,0,300.2,133.27]}
+{"kind":"textbox","id":"sh/9gr2p8nq","slide":11,"name":"文本框 58","text":"三项质疑必须各有对应检验","textPreview":"三项质疑必须各有对应检验","textChars":12,"textLines":1,"bbox":[72.46,39.22,333.22,99.2]}
+{"kind":"shape","id":"sh/tsvu9kni","slide":11,"name":"圆角矩形 1","bbox":[88.93,198.6,354,239.4]}
+{"kind":"shape","id":"sh/47y1kre1","slide":11,"name":"圆角矩形 2","bbox":[467.07,198.6,354,239.4]}
+{"kind":"shape","id":"sh/bat47y1k","slide":11,"name":"圆角矩形 3","bbox":[845.2,198.6,354,239.4]}
+{"kind":"shape","id":"sh/mp0bi9s3","slide":11,"name":"圆角矩形 4","bbox":[114.47,399.67,328.53,242.4]}
+{"kind":"textbox","id":"sh/p8nqxs72","slide":11,"name":"文本框 14","text":"行业 shock 是否高度集中？能否重建真正识别权重？","textPreview":"行业 shock 是否高度集中？能否重建真正识别权重？","textChars":27,"textLines":1,"bbox":[139.67,490.4,278.2,96.8]}
+{"kind":"textbox","id":"sh/tgfmlkjm","slide":11,"name":"文本框 5","text":"识别来源","textPreview":"识别来源","textChars":4,"textLines":1,"bbox":[139.67,432.33,278.2,58.07]}
+{"kind":"shape","id":"sh/4vmtwra5","slide":11,"name":"圆角矩形 6","bbox":[492.53,399.67,328.53,242.4]}
+{"kind":"textbox","id":"sh/b2hwfyxo","slide":11,"name":"文本框 7","text":"高暴露 CZ 在处理前是否已沿同方向衰退？","textPreview":"高暴露 CZ 在处理前是否已沿同方向衰退？","textChars":21,"textLines":1,"bbox":[517.73,490.4,278.2,96.8]}
+{"kind":"textbox","id":"sh/mhk3q5o7","slide":11,"name":"文本框 8","text":"反事实趋势","textPreview":"反事实趋势","textChars":5,"textLines":1,"bbox":[517.73,432.33,278.2,58.07]}
+{"kind":"shape","id":"sh/0z61032l","slide":11,"name":"圆角矩形 9","bbox":[871.47,399.67,328.53,242.4]}
+{"kind":"textbox","id":"sh/pkzupwb2","slide":11,"name":"文本框 10","text":"冲击由迁移、非就业还是财政缓冲吸收？","textPreview":"冲击由迁移、非就业还是财政缓冲吸收？","textChars":18,"textLines":1,"bbox":[896.67,490.4,278.2,96.8]}
+{"kind":"textbox","id":"sh/itgfmlkj","slide":11,"name":"文本框 11","text":"地方韧性","textPreview":"地方韧性","textChars":4,"textLines":1,"bbox":[896.67,432.33,278.2,58.07]}
+{"kind":"image","id":"im/bulwval8","slide":11,"name":"图片 18","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"notes","id":"nt/ku2vzv","slide":11,"text":""}
+{"kind":"slide","id":"sl/8x3x3h","slide":12,"title":"集中度","textShapes":7}
+{"kind":"textbox","id":"sh/c7u54zid","slide":12,"name":"文本框 17","text":"集中度","textPreview":"集中度","textChars":3,"textLines":1,"bbox":[771.67,215.4,374.73,45.27]}
+{"kind":"textbox","id":"sh/1orytsvu","slide":12,"name":"文本框 18","text":"前 10 行业贡献 39.2%，HHI = 0.0218。","textPreview":"前 10 行业贡献 39.2%，HHI = 0.0218。","textChars":29,"textLines":1,"bbox":[771.67,260.2,383.67,51.6]}
+{"kind":"shape","id":"sh/loj2t83i","slide":12,"name":"矩形 1","bbox":[-4.2,0,1288.33,133.27]}
+{"kind":"shape","id":"sh/w3m94fu1","slide":12,"name":"矩形 2","bbox":[983.93,0,300.2,133.27]}
+{"kind":"textbox","id":"sh/e9cvixcz","slide":12,"name":"文本框 58","text":"检验 1：行业冲击集中度","textPreview":"检验 1：行业冲击集中度","textChars":12,"textLines":1,"bbox":[72.46,39.22,333.22,144]}
+{"kind":"shape","id":"sh/wb2hwfyx","slide":12,"name":"泪滴形 6","bbox":[672.53,223.27,71.53,71.53]}
+{"kind":"textbox","id":"sh/cbulwval","slide":12,"name":"文本框 24","text":"数据边界","textPreview":"数据边界","textChars":4,"textLines":1,"bbox":[771.67,347.4,374.73,45.27]}
+{"kind":"textbox","id":"sh/nqxs72x4","slide":12,"name":"文本框 25","text":"公开包缺少 CZ×industry 初始就业 shares。","textPreview":"公开包缺少 CZ×industry 初始就业 shares。","textChars":30,"textLines":1,"bbox":[771.67,392.2,383.67,51.6]}
+{"kind":"shape","id":"sh/u54zidon","slide":12,"name":"泪滴形 26","bbox":[672.53,355.27,71.53,71.53]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":12,"name":"文本框 28","text":"诚实结论","textPreview":"诚实结论","textChars":4,"textLines":1,"bbox":[771.67,492.13,374.73,45.27]}
+{"kind":"textbox","id":"sh/qd4vmtwr","slide":12,"name":"文本框 29","text":"这是 shock 集中度，不是 Rotemberg 权重。","textPreview":"这是 shock 集中度，不是 Rotemberg 权重。","textChars":29,"textLines":1,"bbox":[771.67,536.93,383.67,51.6]}
+{"kind":"shape","id":"sh/fyxobm58","slide":12,"name":"泪滴形 30","bbox":[672.53,500,71.53,71.53]}
+{"kind":"chart","id":"ch/8bat47y1","slide":12,"name":"图表 13","chartType":"bar","bbox":[78.67,206,530.6,441.33]}
+{"kind":"image","id":"im/6hcrmhk3","slide":12,"name":"图片 3","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"image","id":"im/dg7adsji","slide":12,"name":"图片 23","bbox":[689.53,240.27,37.6,37.6]}
+{"kind":"image","id":"im/ovahoza1","slide":12,"name":"图片 27","bbox":[689.53,372.27,37.6,37.6]}
+{"kind":"image","id":"im/vahoza1g","slide":12,"name":"图片 31","bbox":[689.53,517,37.6,37.6]}
+{"kind":"notes","id":"nt/8x3x3h","slide":12,"text":""}
+{"kind":"slide","id":"sl/vkhb64","slide":13,"title":"检验 2：前趋势与 Placebo","textShapes":7}
+{"kind":"shape","id":"sh/4fu18jqh","slide":13,"name":"矩形 1","bbox":[-4.2,0,1288.33,133.27]}
+{"kind":"shape","id":"sh/x0nuxc3y","slide":13,"name":"矩形 2","bbox":[983.93,0,300.2,133.27]}
+{"kind":"textbox","id":"sh/fil0rqd4","slide":13,"name":"文本框 58","text":"检验 2：前趋势与 Placebo","textPreview":"检验 2：前趋势与 Placebo","textChars":17,"textLines":1,"bbox":[72.46,39.22,333.22,99.2]}
+{"kind":"shape","id":"sh/7adsji5s","slide":13,"name":"平行四边形 9","bbox":[774.67,477.13,333.2,31.47]}
+{"kind":"shape","id":"sh/epkzupwb","slide":13,"name":"平行四边形 10","bbox":[858.13,332.13,167.8,35.93]}
+{"kind":"shape","id":"sh/xobm58z2","slide":13,"name":"梯形 6","bbox":[704.87,508.6,486.47,118.4]}
+{"kind":"shape","id":"sh/mtwra5gb","slide":13,"name":"梯形 7","bbox":[791.13,368.07,315.93,109.13]}
+{"kind":"shape","id":"sh/fepkzupw","slide":13,"name":"梯形 8","bbox":[870.27,198.73,155.73,133.33]}
+{"kind":"shape","id":"sh/pg3ex0nu","slide":13,"name":"直接连接符 11","bbox":[114.6,332.47,756.13,0]}
+{"kind":"shape","id":"sh/wval87ed","slide":13,"name":"直接连接符 12","bbox":[114.13,477.13,756.13,0]}
+{"kind":"shape","id":"sh/7mp0bi9s","slide":13,"name":"直接连接符 13","bbox":[114.13,627,756.13,0]}
+{"kind":"shape","id":"sh/4nap4r65","slide":13,"name":"直接连接符 21","bbox":[717.93,256.67,93.4,0]}
+{"kind":"shape","id":"sh/t83itgfm","slide":13,"name":"椭圆 22","bbox":[712.33,250.4,13.33,13.33]}
+{"kind":"shape","id":"sh/m58z25kb","slide":13,"name":"直接连接符 23","bbox":[664.27,404.4,93.4,0]}
+{"kind":"shape","id":"sh/bq1oryts","slide":13,"name":"椭圆 24","bbox":[658.67,398.13,13.33,13.33]}
+{"kind":"shape","id":"sh/4byhgn29","slide":13,"name":"直接连接符 25","bbox":[590.47,551.67,93.4,0]}
+{"kind":"shape","id":"sh/1cfa9w3m","slide":13,"name":"椭圆 33","bbox":[584.87,545.4,13.33,13.33]}
+{"kind":"textbox","id":"sh/crmhk3q5","slide":13,"name":"文本框 34","text":"处理前趋势","textPreview":"处理前趋势","textChars":5,"textLines":1,"bbox":[114.13,211.53,374.73,45.27]}
+{"kind":"textbox","id":"sh/gn29gr2p","slide":13,"name":"文本框 43","text":"1970s 为 +0.431；1980s 为 -0.130，并非持续同方向负趋势。","textPreview":"1970s 为 +0.431；1980s 为 -0.130，并非持续同方向负趋势。","textChars":41,"textLines":1,"bbox":[114.13,256.33,476.33,51.6]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":13,"name":"文本框 44","text":"联合检验","textPreview":"联合检验","textChars":4,"textLines":1,"bbox":[114.13,360.2,374.73,45.27]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":13,"name":"文本框 46","text":"joint p = 0.010：处理前动态并非完全为零。","textPreview":"joint p = 0.010：处理前动态并非完全为零。","textChars":28,"textLines":1,"bbox":[114.13,405,446.8,51.6]}
+{"kind":"textbox","id":"sh/dcbulwva","slide":13,"name":"文本框 55","text":"空间 placebo","textPreview":"空间 placebo","textChars":10,"textLines":1,"bbox":[114.13,501.87,374.73,45.27]}
+{"kind":"textbox","id":"sh/v6psfil0","slide":13,"name":"文本框 57","text":"重排 CZ 标签 500 次，p = 0.002；观察系数远离随机分布。","textPreview":"重排 CZ 标签 500 次，p = 0.002；观察系数远离随机分布。","textChars":36,"textLines":1,"bbox":[114.13,546.67,412.53,51.6]}
+{"kind":"image","id":"im/pwb2hwfy","slide":13,"name":"图片 3","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"notes","id":"nt/vkhb64","slide":13,"text":""}
+{"kind":"slide","id":"sl/ur061j","slide":14,"title":"制造业就业","textShapes":13}
+{"kind":"textbox","id":"sh/t47y1kre","slide":14,"name":"矩形 106","text":"制造业就业","textPreview":"制造业就业","textChars":5,"textLines":1,"bbox":[150.03,350.22,163,41.73]}
+{"kind":"textbox","id":"sh/idonyd0z","slide":14,"name":"矩形 47","text":"-0.596（SE 0.099）","textPreview":"-0.596（SE 0.099）","textChars":16,"textLines":1,"bbox":[128.03,396.99,207,48.2]}
+{"kind":"shape","id":"sh/dg7adsji","slide":14,"name":"矩形 16","bbox":[-4.2,0,1288.33,133.27]}
+{"kind":"shape","id":"sh/61032lsz","slide":14,"name":"矩形 17","bbox":[983.93,0,300.2,133.27]}
+{"kind":"textbox","id":"sh/nqxs72x4","slide":14,"name":"文本框 58","text":"检验 3：冲击主要在当地被吸收","textPreview":"检验 3：冲击主要在当地被吸收","textChars":15,"textLines":1,"bbox":[72.46,39.22,333.22,144]}
+{"kind":"shape","id":"sh/cbulwval","slide":14,"name":"直接连接符 22","bbox":[231.53,477.53,0,131]}
+{"kind":"shape","id":"sh/neloj2t8","slide":14,"name":"椭圆 23","bbox":[225.47,469.2,12.13,12.13]}
+{"kind":"shape","id":"sh/ytsvu9kn","slide":14,"name":"矩形 24","bbox":[179.6,294.87,103.87,43.4]}
+{"kind":"textbox","id":"sh/5kb6xkf6","slide":14,"name":"Rectangle 32","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[199.57,298.88,61.87,35.4]}
+{"kind":"textbox","id":"sh/czed8v6p","slide":14,"name":"矩形 106","text":"非制造业","textPreview":"非制造业","textChars":4,"textLines":1,"bbox":[408.43,274.42,163,41.73]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":14,"name":"矩形 47","text":"-0.178（SE 0.137）","textPreview":"-0.178（SE 0.137）","textChars":16,"textLines":1,"bbox":[386.43,321.19,207,48.2]}
+{"kind":"shape","id":"sh/yhgn29gr","slide":14,"name":"直接连接符 28","bbox":[489.93,401.73,0,189.53]}
+{"kind":"shape","id":"sh/8jqh0fep","slide":14,"name":"椭圆 29","bbox":[483.87,393.4,12.13,12.13]}
+{"kind":"shape","id":"sh/x4nap4r6","slide":14,"name":"矩形 30","bbox":[438,219.07,103.87,43.4]}
+{"kind":"textbox","id":"sh/qd4vmtwr","slide":14,"name":"Rectangle 32","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[457.97,223.08,61.87,35.4]}
+{"kind":"textbox","id":"sh/fyxobm58","slide":14,"name":"矩形 106","text":"失业","textPreview":"失业","textChars":2,"textLines":1,"bbox":[662.57,374.22,163,41.73]}
+{"kind":"textbox","id":"sh/8v6psfil","slide":14,"name":"矩形 47","text":"+0.221（SE 0.058）","textPreview":"+0.221（SE 0.058）","textChars":16,"textLines":1,"bbox":[640.57,420.99,207,48.2]}
+{"kind":"shape","id":"sh/xczed8v6","slide":14,"name":"直接连接符 34","bbox":[744.07,501.53,0,189.53]}
+{"kind":"shape","id":"sh/qpg3ex0n","slide":14,"name":"椭圆 35","bbox":[738,493.2,12.13,12.13]}
+{"kind":"shape","id":"sh/fa9w3m94","slide":14,"name":"矩形 36","bbox":[692.13,318.87,103.87,43.4]}
+{"kind":"textbox","id":"sh/8z25kb6x","slide":14,"name":"Rectangle 32","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[712.1,322.88,61.87,35.4]}
+{"kind":"textbox","id":"sh/1gvy90je","slide":14,"name":"矩形 106","text":"退出劳动力","textPreview":"退出劳动力","textChars":5,"textLines":1,"bbox":[929.17,274.42,163,41.73]}
+{"kind":"textbox","id":"sh/tsvu9kni","slide":14,"name":"矩形 47","text":"+0.553（SE 0.150）","textPreview":"+0.553（SE 0.150）","textChars":16,"textLines":1,"bbox":[907.17,321.19,207,48.2]}
+{"kind":"shape","id":"sh/47y1kre1","slide":14,"name":"直接连接符 40","bbox":[1010.67,401.73,0,189.53]}
+{"kind":"shape","id":"sh/bm58z25k","slide":14,"name":"椭圆 41","bbox":[1004.6,393.4,12.13,12.13]}
+{"kind":"shape","id":"sh/m1cfa9w3","slide":14,"name":"矩形 42","bbox":[958.73,219.07,103.87,43.4]}
+{"kind":"textbox","id":"sh/tgfmlkjm","slide":14,"name":"Rectangle 32","text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[978.7,223.08,61.87,35.4]}
+{"kind":"image","id":"im/wjudg7ad","slide":14,"name":"图片 18","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"image","id":"im/72x4nap4","slide":14,"name":"图片 21","bbox":[0,520,1284.2,200.2]}
+{"kind":"notes","id":"nt/ur061j","slide":14,"text":""}
+{"kind":"slide","id":"sl/rooabr","slide":15,"title":"结论：数据迫使我修正最初的故事","textShapes":9}
+{"kind":"shape","id":"sh/o7qpg3ex","slide":15,"name":"矩形 1","bbox":[-4.2,0,1288.33,285.87]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":15,"name":"文本框 58","text":"结论：数据迫使我修正最初的故事","textPreview":"结论：数据迫使我修正最初的故事","textChars":15,"textLines":1,"bbox":[72.46,39.29,333.22,99.2]}
+{"kind":"shape","id":"sh/dsji5sne","slide":15,"name":"矩形 2","bbox":[81.93,157.07,1140.67,480.93]}
+{"kind":"shape","id":"sh/oj2t83it","slide":15,"name":"矩形 5","bbox":[81.93,379.87,1140.67,258.13]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":15,"name":"文本框 8","text":"权重、控制与时期改变估计大小。","textPreview":"权重、控制与时期改变估计大小。","textChars":15,"textLines":1,"bbox":[793.87,274.93,385.33,49.93]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":15,"name":"文本框 9","text":"修正幅度","textPreview":"修正幅度","textChars":4,"textLines":1,"bbox":[793.87,238.87,143.96,35.4]}
+{"kind":"textbox","id":"sh/cvixczed","slide":15,"name":"文本框 128","text":"保留失败、修正与验证记录；未实现的权重检验主动披露。","textPreview":"保留失败、修正与验证记录；未实现的权重检验主动披露。","textChars":26,"textLines":1,"bbox":[796.27,482.53,385.33,49.93]}
+{"kind":"textbox","id":"sh/mtwra5gb","slide":15,"name":"文本框 129","text":"AI 审计","textPreview":"AI 审计","textChars":5,"textLines":1,"bbox":[796.27,446.47,143.96,35.4]}
+{"kind":"shape","id":"sh/18jqh0fe","slide":15,"name":"Oval 5","bbox":[690.2,242.6,69.87,69.93]}
+{"kind":"shape","id":"sh/7qpg3ex0","slide":15,"name":"Freeform 13","bbox":[712.73,263.67,24.8,27.73]}
+{"kind":"shape","id":"sh/xkf6dcbu","slide":15,"name":"Oval 5","bbox":[694.73,450.6,69.87,69.93]}
+{"kind":"shape","id":"sh/i5sneloj","slide":15,"name":"Freeform 14","bbox":[715.27,470.33,28.8,30.47]}
+{"kind":"shape","id":"sh/u18jqh0f","slide":15,"name":"Oval 5","bbox":[146.8,450.6,69.87,69.93]}
+{"kind":"textbox","id":"sh/mhk3q5o7","slide":15,"name":"文本框 90","text":"18 个规格均为负；DML-IV 约等于同口径 2SLS。","textPreview":"18 个规格均为负；DML-IV 约等于同口径 2SLS。","textChars":29,"textLines":1,"bbox":[250.67,274.93,385.33,49.93]}
+{"kind":"textbox","id":"sh/t83itgfm","slide":15,"name":"文本框 91","text":"支持原文","textPreview":"支持原文","textChars":4,"textLines":1,"bbox":[250.67,238.87,143.96,35.4]}
+{"kind":"textbox","id":"sh/psfil0rq","slide":15,"name":"文本框 26","text":"非就业、收入损失和转移支付共同吸收冲击。","textPreview":"非就业、收入损失和转移支付共同吸收冲击。","textChars":20,"textLines":1,"bbox":[253.07,482.53,385.33,49.93]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":15,"name":"文本框 27","text":"政策含义","textPreview":"政策含义","textChars":4,"textLines":1,"bbox":[253.07,446.47,143.96,35.4]}
+{"kind":"shape","id":"sh/gr2p8nqx","slide":15,"name":"直接连接符 149","bbox":[140.4,379.87,1031.4,0]}
+{"kind":"image","id":"im/obm58z25","slide":15,"name":"图片 6","bbox":[1045.67,45.47,176.8,42.4]}
+{"kind":"notes","id":"nt/rooabr","slide":15,"text":""}
+{"kind":"slide","id":"sl/cpgqeq","slide":16,"title":"谢谢","textShapes":3}
+{"kind":"shape","id":"sh/r65wjudg","slide":16,"name":"矩形 2","bbox":[-4.2,0,1288.33,723.33]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":16,"name":"文本框 8","text":"谢谢","textPreview":"谢谢","textChars":2,"textLines":1,"bbox":[238.59,247.25,802.58,116.2]}
+{"kind":"textbox","id":"sh/5o7qpg3e","slide":16,"name":"文本框 4","text":"Questions & Discussion","textPreview":"Questions & Discussion","textChars":22,"textLines":1,"bbox":[372.44,362.4,534.88,42.01]}
+{"kind":"textbox","id":"sh/8v6psfil","slide":16,"name":"文本框 8","text":"汇报人：________","textPreview":"汇报人：________","textChars":12,"textLines":1,"bbox":[469.47,581.4,340.93,38.67]}
+{"kind":"shape","id":"sh/g3ex0nux","slide":16,"name":"直接连接符 3","bbox":[-4.67,599.67,435.8,0]}
+{"kind":"shape","id":"sh/yxobm58z","slide":16,"name":"直接连接符 5","bbox":[825.6,600.73,435.8,0]}
+{"kind":"image","id":"im/sfil0rqd","slide":16,"name":"图片 1","bbox":[0,0,1280.07,720.13]}
+{"kind":"notes","id":"nt/cpgqeq","slide":16,"text":""}
